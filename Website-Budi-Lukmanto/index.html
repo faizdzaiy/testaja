@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Budi Lukmanto Foundation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR COMPONENT -->
+<div data-include="components/navbar.html"></div>
+
+<!-- HERO COMPONENT -->
+<div data-include="components/hero.html"></div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="main-layout">
+
+        <!-- KOLOM KIRI -->
+        <div class="main-left">
+
+            <!-- PROFIL PENDIRI -->
+            <section id="tentang">
+                <h3 class="section-title">Pendiri Yayasan</h3>
+
+                <div class="founder">
+                    <img
+                        src="images/founder.jpg"
+                        alt="Foto Budi Lukmanto"
+                        class="founder-photo"
+                    >
+
+                    <div class="founder-info">
+                        <h2>Budi Lukmanto</h2>
+                        <span class="motto">(Motto)</span>
+
+                        <p class="quote">
+                            "Berbagilah kepada orang lain yang
+                            memerlukan dan dunia, karena kita sudah
+                            menerima rahmat-rahmat yang luar biasa,
+                            supaya Tuhan tersenyum."
+                        </p>
+
+                        <p>
+                            "Seperti memindahkan beberapa pasir dari
+                            gurun pasir, begitulah pekerjaan dari
+                            Yayasan kami. Namun jika mau mengukur,
+                            tetaplah pasir di gurun tersebut berkurang."
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BERITA -->
+            <section class="news">
+                <div class="news-heading">
+                    <h3 class="section-title">
+                        Berita & Kegiatan Terbaru
+                    </h3>
+
+                    <a href="#" class="see-all">
+                        Lihat Selengkapnya &gt;
+                    </a>
+                </div>
+
+                <div class="news-grid">
+
+                    <!-- BERITA 1 -->
+                    <article class="news-card">
+                        <img
+                            src="images/news1.jpg"
+                            alt="Kegiatan pembinaan siswa"
+                        >
+
+                        <div class="news-content">
+                            <small>📅 13 Sep 2024</small>
+
+                            <h4>
+                                Kunjungan dan Pembinaan di SD
+                                Muhammadiyah 7 Kota...
+                            </h4>
+
+                            <a href="#">Baca Selengkapnya &gt;</a>
+                        </div>
+                    </article>
+
+                    <!-- BERITA 2 -->
+                    <article class="news-card">
+                        <img
+                            src="images/news2.jpg"
+                            alt="Seminar pendidikan"
+                        >
+
+                        <div class="news-content">
+                            <small>📅 28 Agu 2024</small>
+
+                            <h4>
+                                Seminar Pendidikan Karakter untuk
+                                Guru-Guru Muda...
+                            </h4>
+
+                            <a href="#">Baca Selengkapnya &gt;</a>
+                        </div>
+                    </article>
+
+                    <!-- BERITA 3 -->
+                    <article class="news-card">
+                        <img
+                            src="images/news3.jpg"
+                            alt="Program bantuan pendidikan"
+                        >
+
+                        <div class="news-content">
+                            <small>📅 17 Agu 2024</small>
+
+                            <h4>
+                                Program Bantuan Pendidikan untuk
+                                Siswa Kurang Mampu...
+                            </h4>
+
+                            <a href="#">Baca Selengkapnya &gt;</a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- KOLOM KANAN / SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- KALENDER -->
+            <section class="widget calendar-widget">
+
+                <h3>Kalender</h3>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                </div>
+
+            </section>
+
+            <!-- STATISTIK PENGUNJUNG -->
+            <section class="widget visitor-widget">
+
+                <h3>Pengunjung</h3>
+
+                <div class="visitor-row">
+                    <span>Pengunjung hari ini</span>
+                    <strong>309</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung kemarin</span>
+                    <strong>213</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung bulan ini</span>
+                    <strong>5,419</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Total Pengunjung</span>
+                    <strong>60,418</strong>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER COMPONENT -->
+<div data-include="components/footer.html"></div>
+
+<!-- COMPONENT LOADER -->
+<script src="js/include.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Hep B Storytelling Page - Budi Lukmanto Foundation</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR COMPONENT -->
+<div data-include="components/navbar.html"></div>
+
+<!-- HERO COMPONENT -->
+<div data-include="components/hero.html"></div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="main-layout">
+
+        <!-- KOLOM KIRI -->
+        <div class="main-left">
+            
+<!-- MAIN CONTENT: VAKSIN DAN IMUNISASI -->
+
+<div class="vaksin-wrapper">
+
+    <!-- DAFTAR ARTIKEL -->
+    <section id="daftarVaksin">
+
+        <h1 class="vaksin-heading">Vaksin dan Imunisasi</h1>
+        <p class="vaksin-subheading">Artikel</p>
+
+        <div id="listArtikelVaksin"></div>
+
+    </section>
+
+    <!-- DETAIL ARTIKEL -->
+    <section id="detailVaksin" style="display: none;">
+
+        <div class="vaksin-breadcrumb">
+            <a href="#" onclick="kembaliVaksin(); return false;">Home</a>
+            /
+            <a href="#" onclick="kembaliVaksin(); return false;">
+                Vaksin dan Imunisasi
+            </a>
+            /
+            <span id="breadcrumbVaksin"></span>
+        </div>
+
+        <h1 id="judulDetailVaksin"
+            class="vaksin-detail-judul"></h1>
+
+        <!-- GAMBAR DETAIL ARTIKEL -->
+        <div class="vaksin-detail-gambar">
+            <img id="gambarDetailVaksin" src="" alt="">
+        </div>
+
+        <div id="penulisDetailVaksin"
+             class="vaksin-detail-penulis"></div>
+
+        <div id="isiDetailVaksin"
+             class="vaksin-detail-isi"></div>
+
+        <div class="vaksin-posted">
+            Posted in
+            <a href="#" onclick="kembaliVaksin(); return false;">
+                Vaksin dan Imunisasi
+            </a>
+        </div>
+
+        <div class="vaksin-navigasi">
+            <a href="#" onclick="kembaliVaksin(); return false;">
+                ← Kembali ke Vaksin dan Imunisasi
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// =====================================
+// DATA ARTIKEL VAKSIN DAN IMUNISASI
+// =====================================
+
+const artikelVaksin = [
+
+    {
+        judul: "Kekebalan dan Keamanan setelah Mendapat Imunisasi Hepatitis B Rekombinan pada Anak Remaja. (Eddy Fadlyana)",
+
+        gambar: "images/vaksin1.jpg",
+
+        penulis: "Eddy Fadlyana, Kusnandi Rusmil, Novilia S Bachtiar, dan tim. Fakultas Kedokteran Universitas Padjadjaran, Rumah Sakit Dr Hasan Sadikin, Bandung.",
+
+        ringkasan: "Sumber: Sari Pediatri, Vol 15, No. 2, Agustus 2013. Penulis: Eddy Fadlyana,* Kusnandi Rusmil,* Novilia S Bachtiar*** Departemen Ilmu Kesehatan Anak, Fakultas Kedokteran Universitas Padjadjaran, Rumah Sakit Dr Hasan Sadikin, Bandung, ** PT Bio Farma, Bandung. Alamat korespondensi: DR. Dr. Eddy Fadlyana, Sp.A(K), M Kes. Divisi Tumbuh Kembang Fakultas Kedokteran Universitas Padjadjaran Rumah Sakit Dr. Hasan Sadikin...",
+
+        isi: `
+            <h2>Kekebalan dan Keamanan setelah Mendapat Imunisasi Hepatitis B Rekombinan pada Anak Remaja</h2>
+
+            <p>
+                Sumber: Sari Pediatri, Vol 15, No. 2,
+                Agustus 2013.
+            </p>
+
+            <p>
+                Ditulis oleh Eddy Fadlyana, Kusnandi Rusmil,
+                Novilia S Bachtiar, dan tim.
+                Departemen Ilmu Kesehatan Anak, Fakultas
+                Kedokteran Universitas Padjadjaran,
+                Rumah Sakit Dr Hasan Sadikin, Bandung.
+            </p>
+
+            <p>
+                Alamat korespondensi:
+                DR. Dr. Eddy Fadlyana, Sp.A(K), M Kes.
+                Divisi Tumbuh Kembang Fakultas Kedokteran
+                Universitas Padjadjaran, Rumah Sakit
+                Dr. Hasan Sadikin.
+            </p>
+
+            <h3>Informasi Artikel</h3>
+
+            <p>
+                Artikel ini membahas kekebalan dan keamanan
+                setelah pemberian imunisasi Hepatitis B
+                rekombinan pada anak remaja.
+            </p>
+
+            <p>
+                Isi lengkap penelitian dapat ditambahkan
+                menggunakan naskah jurnal aslinya.
+            </p>
+        `
+    },
+
+    {
+        judul: "Hepatitis B, Penyakit Berbahaya Yang Dapat Di Cegah Imunisasi (The Children Indonesia)",
+
+        gambar: "images/vaksin2.jpg",
+
+        penulis: "The Children Indonesia. Sumber: Media Imunisasi, Link Website.",
+
+        ringkasan: "Sumber: Media Imunisasi, Link Website. Hepatitis B adalah suatu penyakit hati yang disebabkan oleh Virus Hepatitis B (VHB), suatu anggota famili Hepadnavirus yang dapat menyebabkan peradangan hati akut atau menahun yang pada sebagian kecil kasus dapat berlanjut menjadi sirosis hati atau kanker hati. Mula-mula dikenal sebagai serum hepatitis dan telah menjadi epidemi pada sebagian...",
+
+        isi: `
+            <h2>Hepatitis B, Penyakit Berbahaya Yang Dapat Dicegah Imunisasi</h2>
+
+            <p>
+                Sumber: Media Imunisasi,
+                The Children Indonesia.
+            </p>
+
+            <p>
+                Hepatitis B adalah suatu penyakit hati yang
+                disebabkan oleh Virus Hepatitis B (VHB),
+                suatu anggota famili Hepadnavirus yang dapat
+                menyebabkan peradangan hati akut atau menahun.
+            </p>
+
+            <p>
+                Pada sebagian kecil kasus, penyakit ini dapat
+                berlanjut menjadi sirosis hati atau kanker hati.
+                Mula-mula dikenal sebagai serum hepatitis
+                dan telah menjadi epidemi pada sebagian
+                wilayah.
+            </p>
+
+            <h3>Informasi Artikel</h3>
+
+            <p>
+                Artikel ini membahas penyakit Hepatitis B
+                serta pencegahannya melalui imunisasi.
+                Isi lengkap dapat ditambahkan menggunakan
+                sumber artikel aslinya.
+            </p>
+        `
+    },
+
+    {
+        judul: "Faktor-Faktor Yang Berhubungan Dengan Pemberian Imunisasi Hepatitis B 0-7 Hari (Laila Kusumawati, dkk)",
+
+        gambar: "images/vaksin3.jpg",
+
+        penulis: "Laila Kusumawati, Nenny Sri Mulyani, Dibyo Pramono. Program Studi Ilmu Kesehatan Masyarakat, UGM, Yogyakarta.",
+
+        ringkasan: "Sumber: Berita Kedokteran Masyarakat, Vol. 23, No. 1, Maret 2007. Ditulis oleh: Laila Kusumawati, Nenny Sri Mulyani, Dibyo Pramono. Program Studi Ilmu Kesehatan Masyarakat, UGM, Yogyakarta. ABSTRACT Background: According to WHO, Indonesia is a middle and high hepatitis B endemic country with children as its...",
+
+        isi: `
+            <h2>Faktor-Faktor Yang Berhubungan Dengan Pemberian Imunisasi Hepatitis B 0-7 Hari</h2>
+
+            <p>
+                Sumber: Berita Kedokteran Masyarakat,
+                Vol. 23, No. 1, Maret 2007.
+            </p>
+
+            <p>
+                Ditulis oleh Laila Kusumawati,
+                Nenny Sri Mulyani, dan Dibyo Pramono.
+                Program Studi Ilmu Kesehatan Masyarakat,
+                UGM, Yogyakarta.
+            </p>
+
+            <h3>Abstract</h3>
+
+            <p>
+                Background: According to WHO, Indonesia
+                is a middle and high hepatitis B endemic
+                country with children as its...
+            </p>
+
+            <p>
+                Artikel ini membahas faktor-faktor yang
+                berhubungan dengan pemberian imunisasi
+                Hepatitis B pada bayi usia 0-7 hari.
+            </p>
+
+            <p>
+                Isi lengkap penelitian dapat ditambahkan
+                menggunakan naskah jurnal aslinya.
+            </p>
+        `
+    }
+
+];
+
+
+// =====================================
+// MENAMPILKAN DAFTAR ARTIKEL
+// =====================================
+
+function tampilDaftarVaksin() {
+
+    const list = document.getElementById("listArtikelVaksin");
+
+    list.innerHTML = "";
+
+    artikelVaksin.forEach((artikel, index) => {
+
+        list.innerHTML += `
+
+            <article class="vaksin-item">
+
+                <h2 class="vaksin-judul-artikel">
+
+                    <a href="#"
+                       onclick="bukaArtikelVaksin(${index}); return false;">
+
+                        ${artikel.judul}
+
+                    </a>
+
+                </h2>
+
+                <div class="vaksin-konten">
+
+                    <a href="#"
+                       class="vaksin-thumbnail"
+                       onclick="bukaArtikelVaksin(${index}); return false;">
+
+                        <img src="${artikel.gambar}"
+                             alt="${artikel.judul}"
+                             onerror="this.style.display='none';">
+
+                    </a>
+
+                    <div class="vaksin-ringkasan">
+                        ${artikel.ringkasan}
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+
+    });
+
+}
+
+
+// =====================================
+// MEMBUKA DETAIL ARTIKEL
+// =====================================
+
+function bukaArtikelVaksin(index) {
+
+    const artikel = artikelVaksin[index];
+
+    document.getElementById("daftarVaksin").style.display = "none";
+
+    document.getElementById("detailVaksin").style.display = "block";
+
+    document.getElementById("breadcrumbVaksin").textContent = artikel.judul;
+
+    document.getElementById("judulDetailVaksin").textContent = artikel.judul;
+
+    // MENAMPILKAN GAMBAR DETAIL
+    const gambarDetail = document.getElementById("gambarDetailVaksin");
+
+    gambarDetail.src = artikel.gambar;
+    gambarDetail.alt = artikel.judul;
+    gambarDetail.style.display = "block";
+
+    document.getElementById("penulisDetailVaksin").textContent = artikel.penulis;
+
+    document.getElementById("isiDetailVaksin").innerHTML = artikel.isi;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// =====================================
+// KEMBALI KE DAFTAR ARTIKEL
+// =====================================
+
+function kembaliVaksin() {
+
+    document.getElementById("detailVaksin").style.display = "none";
+
+    document.getElementById("daftarVaksin").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// JALANKAN DAFTAR ARTIKEL
+
+tampilDaftarVaksin();
+
+</script>
+
+        </div>
+
+        <!-- KOLOM KANAN / SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- KALENDER -->
+            <section class="widget calendar-widget">
+
+                <h3>Kalender</h3>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                </div>
+
+            </section>
+
+            <!-- STATISTIK PENGUNJUNG -->
+            <section class="widget visitor-widget">
+
+                <h3>Pengunjung</h3>
+
+                <div class="visitor-row">
+                    <span>Pengunjung hari ini</span>
+                    <strong>309</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung kemarin</span>
+                    <strong>213</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung bulan ini</span>
+                    <strong>5,419</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Total Pengunjung</span>
+                    <strong>60,418</strong>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER COMPONENT -->
+<div data-include="components/footer.html"></div>
+
+<!-- COMPONENT LOADER -->
+<script src="js/include.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

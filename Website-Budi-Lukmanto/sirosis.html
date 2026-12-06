@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Hep B Storytelling Page - Budi Lukmanto Foundation</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR COMPONENT -->
+<div data-include="components/navbar.html"></div>
+
+<!-- HERO COMPONENT -->
+<div data-include="components/hero.html"></div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="main-layout">
+
+        <!-- KOLOM KIRI -->
+        <div class="main-left">
+       
+<!-- MAIN CONTENT: SIROSIS HEPATITIS -->
+<div class="sirosis-wrapper">
+
+    <!-- DAFTAR ARTIKEL -->
+    <section id="daftarSirosis">
+
+        <h1 class="sirosis-heading">Sirosis Hepatis</h1>
+        <p class="sirosis-subheading">Artikel</p>
+
+        <div id="listArtikelSirosis"></div>
+
+    </section>
+
+    <!-- DETAIL ARTIKEL -->
+    <section id="detailSirosis" style="display: none;">
+
+        <div class="sirosis-breadcrumb">
+            <a href="#" onclick="kembaliSirosis(); return false;">Home</a>
+            /
+            <a href="#" onclick="kembaliSirosis(); return false;">Sirosis Hepatis</a>
+            /
+            <span id="breadcrumbSirosis"></span>
+        </div>
+
+        <h1 id="judulDetailSirosis" class="sirosis-detail-judul"></h1>
+
+        <!-- GAMBAR ARTIKEL DETAIL -->
+        <div class="sirosis-detail-gambar">
+            <img id="gambarDetailSirosis" src="" alt="">
+        </div>
+
+        <div id="penulisDetailSirosis"
+             class="sirosis-detail-penulis"></div>
+
+        <div id="isiDetailSirosis"
+             class="sirosis-detail-isi"></div>
+
+        <div class="sirosis-posted">
+            Posted in
+            <a href="#" onclick="kembaliSirosis(); return false;">
+                Sirosis Hepatis
+            </a>
+        </div>
+
+        <div class="sirosis-navigasi">
+            <a href="#" onclick="kembaliSirosis(); return false;">
+                ← Kembali ke Sirosis Hepatis
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// DATA ARTIKEL SIROSIS HEPATIS
+
+const artikelSirosis = [
+
+    {
+        judul: "Pendekatan Diagnosis Dan Terapi Fibrosis Hati (Tjok Istri Anom S dkk)",
+
+        gambar: "images/sirosis1.jpg",
+
+        penulis: "Tjok Istri Anom S, I Dewa Nyoman Wibawa. Bagian/SMF Ilmu Penyakit Dalam FK Unud/RS Sanglah, Denpasar.",
+
+        ringkasan: "Sumber: Jurnal Penyakit Dalam, Volume 11 Nomor 1 Januari 2010. Ditulis oleh Tjok Istri Anom S, I Dewa Nyoman Wibawa. Bagian/SMF Ilmu Penyakit Dalam FK Unud/RS Sanglah, Denpasar. Tinjauan Pustaka ABSTRACTLiver fibrosis is the excessive accumulation of extracellular matrix proteins including collagen that occurs in most types of chronic liver. The gold standard...",
+
+        isi: `
+            <h2>Pendekatan Diagnosis dan Terapi Fibrosis Hati</h2>
+
+            <p>
+                Sumber: Jurnal Penyakit Dalam, Volume 11 Nomor 1,
+                Januari 2010. Ditulis oleh Tjok Istri Anom S dan
+                I Dewa Nyoman Wibawa, Bagian/SMF Ilmu Penyakit Dalam
+                FK Unud/RS Sanglah, Denpasar.
+            </p>
+
+            <h3>Abstrak</h3>
+
+            <p>
+                Liver fibrosis is the excessive accumulation of
+                extracellular matrix proteins including collagen
+                that occurs in most types of chronic liver disease.
+            </p>
+
+            <p>
+                Informasi detail selanjutnya dapat dilengkapi
+                menggunakan naskah asli artikel.
+            </p>
+        `
+    },
+
+    {
+        judul: "Terapi Diet Pada Sirosis Hati (Kurniati Dwi Utami)",
+
+        gambar: "images/sirosis2.jpg",
+
+        penulis: "Kurniati Dwi Utami, S.Gz.",
+
+        ringkasan: "Ditulis oleh: Kurniati Dwi Utami S.Gz. Sumber: Azzahra Blog's, Membangun bangsa melalui Gizi, Juni 2012. PENGERTIAN SIROSIS HATI Sirosis adalah proses difus yang ditandai oleh fibrosis dan perubahan struktur hepar yang normal menjadi nodula-nodula yang abnormal. Hasil akhirnya adalah destruksi hepatosit dan digantikan oleh jaringan fibrin serta gangguan atau kerusakan vaskular...",
+
+        isi: `
+            <h2>Terapi Diet Pada Sirosis Hati</h2>
+
+            <p>
+                Ditulis oleh: Kurniati Dwi Utami, S.Gz.
+                Sumber: Azzahra Blog's, Membangun bangsa melalui
+                Gizi, Juni 2012.
+            </p>
+
+            <h3>Pengertian Sirosis Hati</h3>
+
+            <p>
+                Sirosis adalah proses difus yang ditandai oleh
+                fibrosis dan perubahan struktur hepar yang normal
+                menjadi nodula-nodula yang abnormal.
+            </p>
+
+            <p>
+                Hasil akhirnya adalah destruksi hepatosit dan
+                digantikan oleh jaringan fibrin serta gangguan
+                atau kerusakan vaskular.
+            </p>
+
+            <p>
+                Informasi detail terapi diet dapat dilengkapi
+                menggunakan naskah asli artikel.
+            </p>
+        `
+    },
+
+    {
+        judul: "Komplikasi Sirosis Hati (Ethical Digest)",
+
+        gambar: "images/sirosis3.jpg",
+
+        penulis: "Majalah Ethical Digest No. 113, Tahun X, Juli 2013.",
+
+        ringkasan: "Sumber: Majalah Ethical Digest No. 113, Tahun X, Juli 2013. Sirosis yang dekompensata berujung pada hipertensi portal dan menyebabkan berbagai komplikasi. Menurunkan tekanan pada pembuluh darah portal dapat mencegah komplikasi. Hepatitis merupakan penyakit menahun, yang berkembang menjadi sirosis setelah 15-20 tahun. Di saat itu terjadi perubahan anatomi dan struktur hati. Pada sirosis yang terkompensasi, fungsi hati...",
+
+        isi: `
+            <h2>Komplikasi Sirosis Hati</h2>
+
+            <p>
+                Sumber: Majalah Ethical Digest No. 113,
+                Tahun X, Juli 2013.
+            </p>
+
+            <p>
+                Sirosis yang dekompensata berujung pada hipertensi
+                portal dan menyebabkan berbagai komplikasi.
+                Menurunkan tekanan pada pembuluh darah portal
+                dapat mencegah komplikasi.
+            </p>
+
+            <p>
+                Hepatitis merupakan penyakit menahun, yang
+                berkembang menjadi sirosis setelah 15-20 tahun.
+                Di saat itu terjadi perubahan anatomi dan
+                struktur hati.
+            </p>
+
+            <p>
+                Pada sirosis yang terkompensasi, fungsi hati
+                masih dapat dipertahankan.
+            </p>
+
+            <p>
+                Informasi detail selanjutnya dapat dilengkapi
+                menggunakan naskah asli artikel.
+            </p>
+        `
+    },
+
+    {
+        judul: "Artikel Umum: Kanker Hati/Hepatoma (PPHI online)",
+
+        gambar: "images/sirosis4.jpg",
+
+        penulis: "PPHI Online, 26 Februari 2013.",
+
+        ringkasan: "Sumber: PPHI online – Link – 26 Februari 2013. Apa yang dimaksud kanker hati? Kanker hati adalah pertumbuhan yang tidak terkontrol dari sel-sel ganas di hati yang dihasilkan dari sel-sel abnormal pada hati, atau mungkin akibat dari penyebaran kanker dari bagian tubuh lain. Beberapa jenis kanker, baik jinak dan ganas dapat...",
+
+        isi: `
+            <h2>Kanker Hati / Hepatoma</h2>
+
+            <p>
+                Sumber: PPHI Online, 26 Februari 2013.
+            </p>
+
+            <h3>Apa yang Dimaksud Kanker Hati?</h3>
+
+            <p>
+                Kanker hati adalah pertumbuhan yang tidak
+                terkontrol dari sel-sel ganas di hati yang
+                dihasilkan dari sel-sel abnormal pada hati,
+                atau mungkin akibat dari penyebaran kanker
+                dari bagian tubuh lain.
+            </p>
+
+            <p>
+                Beberapa jenis kanker, baik jinak dan ganas,
+                dapat terjadi pada hati.
+            </p>
+
+            <p>
+                Informasi detail selanjutnya dapat dilengkapi
+                menggunakan naskah asli artikel.
+            </p>
+        `
+    }
+
+];
+
+
+// MENAMPILKAN DAFTAR ARTIKEL
+
+function tampilDaftarSirosis() {
+
+    const list = document.getElementById("listArtikelSirosis");
+
+    list.innerHTML = "";
+
+    artikelSirosis.forEach((artikel, index) => {
+
+        list.innerHTML += `
+
+            <article class="sirosis-item">
+
+                <h2 class="sirosis-judul-artikel">
+
+                    <a href="#"
+                       onclick="bukaArtikelSirosis(${index}); return false;">
+
+                        ${artikel.judul}
+
+                    </a>
+
+                </h2>
+
+                <div class="sirosis-konten">
+
+                    <a href="#"
+                       class="sirosis-thumbnail"
+                       onclick="bukaArtikelSirosis(${index}); return false;">
+
+                        <img src="${artikel.gambar}"
+                             alt="${artikel.judul}"
+                             onerror="this.style.display='none';">
+
+                    </a>
+
+                    <div class="sirosis-ringkasan">
+
+                        ${artikel.ringkasan}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+
+    });
+
+}
+
+
+// MEMBUKA DETAIL ARTIKEL
+
+function bukaArtikelSirosis(index) {
+
+    const artikel = artikelSirosis[index];
+
+    document.getElementById("daftarSirosis").style.display = "none";
+
+    document.getElementById("detailSirosis").style.display = "block";
+
+    document.getElementById("breadcrumbSirosis").textContent = artikel.judul;
+
+    document.getElementById("judulDetailSirosis").textContent = artikel.judul;
+
+    // MENAMPILKAN GAMBAR ARTIKEL DETAIL
+    const gambarDetail = document.getElementById("gambarDetailSirosis");
+
+    gambarDetail.src = artikel.gambar;
+    gambarDetail.alt = artikel.judul;
+    gambarDetail.style.display = "block";
+    
+    document.getElementById("penulisDetailSirosis").textContent = artikel.penulis;
+
+    document.getElementById("isiDetailSirosis").innerHTML = artikel.isi;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// KEMBALI KE DAFTAR ARTIKEL
+
+function kembaliSirosis() {
+
+    document.getElementById("detailSirosis").style.display = "none";
+
+    document.getElementById("daftarSirosis").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// JALANKAN DAFTAR ARTIKEL
+
+tampilDaftarSirosis();
+
+</script>
+
+        </div>
+
+        <!-- KOLOM KANAN / SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- KALENDER -->
+            <section class="widget calendar-widget">
+
+                <h3>Kalender</h3>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                </div>
+
+            </section>
+
+            <!-- STATISTIK PENGUNJUNG -->
+            <section class="widget visitor-widget">
+
+                <h3>Pengunjung</h3>
+
+                <div class="visitor-row">
+                    <span>Pengunjung hari ini</span>
+                    <strong>309</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung kemarin</span>
+                    <strong>213</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung bulan ini</span>
+                    <strong>5,419</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Total Pengunjung</span>
+                    <strong>60,418</strong>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER COMPONENT -->
+<div data-include="components/footer.html"></div>
+
+<!-- COMPONENT LOADER -->
+<script src="js/include.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

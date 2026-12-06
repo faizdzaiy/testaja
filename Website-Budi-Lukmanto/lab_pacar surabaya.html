@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Hep B Storytelling Page - Budi Lukmanto Foundation</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+    function showPhoto(imageSrc) {
+        const modal = document.getElementById("photoModal");
+        const image = document.getElementById("modalImage");
+
+        image.src = imageSrc;
+        modal.style.display = "flex";
+    }
+
+    function closePhoto() {
+        document.getElementById("photoModal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById("photoModal");
+
+        if (event.target === modal) {
+            closePhoto();
+        }
+    };
+</script>
+
+<body>
+
+<!-- NAVBAR COMPONENT -->
+<div data-include="components/navbar.html"></div>
+
+<!-- HERO COMPONENT -->
+<div data-include="components/hero.html"></div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="main-layout">
+
+        <!-- KOLOM KIRI -->
+        <div class="main-left">
+<!-- PAGE LAB PACAR SURABAYA -->
+
+<div class="content-card lab-pacar-card">
+
+    <h1 class="page-title">Lab Pacar Surabaya</h1>
+
+    <!-- GAMBAR LABORATORIUM -->
+    <div class="lab-image">
+        <img src="images/lab-pacar-surabaya.jpg"
+             alt="Laboratorium Pacar Surabaya">
+    </div>
+
+    <!-- DESKRIPSI -->
+    <div class="lab-description">
+
+        <p>
+            Yayasan bekerja sama dengan Laboratorium Klinik Pacar,
+            <strong>untuk wilayah Surabaya</strong> yang mana tidak ada
+            Laboratorium Bio Medika. Laboratorium Klinik Pacar
+            memberikan discount kepada Yayasan, seberapapun discount
+            tentu sangat bermanfaat bagi kami.
+        </p>
+
+    </div>
+
+    <!-- RINGKASAN KEGIATAN -->
+    <div class="lab-summary">
+
+        <p>
+            <strong>
+                TOTAL 38 ANAK S/D 26 OKTOBER 2019 SUDAH IKUT
+                KEGIATAN BERBAGI
+            </strong>
+        </p>
+
+        <p>
+            <strong>
+                38 MELALUI SCREENING LABORATORIUM :
+            </strong>
+        </p>
+
+        <ul class="screening-list">
+            <li>30 DILANJUT DENGAN IMUNISASI</li>
+            <li>6 anti HbsAg titer &lt;50, Imunisasi 2X</li>
+            <li>2 SUDAH MEMILIKI ANTI BODY</li>
+        </ul>
+
+    </div>
+
+    <!-- DAFTAR ANAK -->
+    <div class="student-list">
+
+        <h2 class="section-title">
+            Daftar anak-anak yang ikut kegiatan berbagi :
+        </h2>
+
+        <div class="table-wrapper">
+
+            <table class="lab-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Tanggal</th>
+                        <th>Nama</th>
+                        <th>P/W</th>
+                        <th>Usia</th>
+                        <th>Hasil</th>
+                        <th>Foto</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>13 Okt 2019</td>
+                        <td>Samuel Manik</td>
+                        <td>Pria</td>
+                        <td>6 Tahun</td>
+
+                        <td class="result-column">
+                            <strong>HBs Ag Negatif</strong>
+                            <p>Anti HbsAg titer &lt; 50</p>
+                            <p>Lanjut Imunisasi 2 x</p>
+                        </td>
+
+                        <td>
+                            <button class="view-photo"
+                                onclick="showPhoto('images/foto-anak/samuel-manik.jpg')">
+                                View
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>13 Okt 2019</td>
+                        <td>Fransiskus Gilbert</td>
+                        <td>Pria</td>
+                        <td>6 Tahun</td>
+
+                        <td class="result-column">
+                            <strong>HBs Ag Negatif</strong>
+                            <!-- Lengkapi sesuai database asli -->
+                        </td>
+
+                        <td>
+                            <button class="view-photo"
+                                onclick="showPhoto('images/foto-anak/fransiskus-gilbert.jpg')">
+                                View
+                            </button>
+                        </td>
+                    </tr>
+
+                    <!-- DATA ANAK SELANJUTNYA DITAMBAHKAN DI SINI -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="end-text">— end</p>
+
+    </div>
+
+</div>
+
+<!-- MODAL FOTO -->
+<div id="photoModal" class="photo-modal">
+
+    <span class="close-modal" onclick="closePhoto()">
+        &times;
+    </span>
+
+    <img id="modalImage" src="" alt="Foto anak">
+
+</div>
+        </div>
+
+        <!-- KOLOM KANAN / SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- KALENDER -->
+            <section class="widget calendar-widget">
+
+                <h3>Kalender</h3>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                </div>
+
+            </section>
+
+            <!-- STATISTIK PENGUNJUNG -->
+            <section class="widget visitor-widget">
+
+                <h3>Pengunjung</h3>
+
+                <div class="visitor-row">
+                    <span>Pengunjung hari ini</span>
+                    <strong>309</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung kemarin</span>
+                    <strong>213</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung bulan ini</span>
+                    <strong>5,419</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Total Pengunjung</span>
+                    <strong>60,418</strong>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER COMPONENT -->
+<div data-include="components/footer.html"></div>
+
+<!-- COMPONENT LOADER -->
+<script src="js/include.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

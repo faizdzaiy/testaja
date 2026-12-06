@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Hep B Storytelling Page - Budi Lukmanto Foundation</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR COMPONENT -->
+<div data-include="components/navbar.html"></div>
+
+<!-- HERO COMPONENT -->
+<div data-include="components/hero.html"></div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="main-layout">
+
+        <!-- KOLOM KIRI -->
+        <div class="main-left">
+
+<!-- =====================================
+     MAIN CONTENT: TULISAN PRIBADI
+===================================== -->
+
+<div class="pribadi-wrapper">
+
+    <!-- DAFTAR ARTIKEL -->
+    <section id="daftarPribadi">
+
+        <h1 class="pribadi-heading">Artikel Bebas</h1>
+        <p class="pribadi-subheading">Tulisan Pribadi</p>
+
+        <div id="listArtikelPribadi"></div>
+
+    </section>
+
+
+    <!-- DETAIL ARTIKEL -->
+    <section id="detailPribadi" style="display: none;">
+
+        <div class="pribadi-breadcrumb">
+            <a href="#" onclick="kembaliPribadi(); return false;">
+                Home
+            </a>
+            /
+            <a href="#" onclick="kembaliPribadi(); return false;">
+                Tulisan Pribadi
+            </a>
+            /
+            <span id="breadcrumbPribadi"></span>
+        </div>
+
+        <h1 id="judulDetailPribadi"
+            class="pribadi-detail-judul"></h1>
+
+        <!-- GAMBAR DETAIL -->
+        <div class="pribadi-detail-gambar">
+            <img id="gambarDetailPribadi" src="" alt="">
+        </div>
+
+        <div id="penulisDetailPribadi"
+             class="pribadi-detail-penulis"></div>
+
+        <div id="isiDetailPribadi"
+             class="pribadi-detail-isi"></div>
+
+        <div class="pribadi-posted">
+            Posted in
+            <a href="#" onclick="kembaliPribadi(); return false;">
+                Tulisan Pribadi
+            </a>
+        </div>
+
+        <div class="pribadi-navigasi">
+            <a href="#" onclick="kembaliPribadi(); return false;">
+                ← Kembali ke Tulisan Pribadi
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// =====================================
+// DATA 8 ARTIKEL TULISAN PRIBADI
+// =====================================
+
+const artikelPribadi = [
+
+    // ARTIKEL 1
+    {
+        judul: "Arjuna Mencari Makna",
+
+        gambar: "images/pribadi1.jpg",
+
+        penulis: "Edhie Purwanto (Ketua Yayasan Budi Lukmanto).",
+
+        ringkasan: `Setiap orang dalam perjalanan kehidupannya merupakan sebuah proses mencari makna. Seorang anak ketika ditanya cita-citanya seringkali menjawab, "Aku ingin menjadi dokter", "Aku ingin menjadi tentara", makna sering diwujudkan dalam cita-cita, karena dalam cita-cita itu mereka ingin mengekspresikan makna dalam kehidupannya. Namun untuk memahami makna dalam...`,
+
+        isi: `
+            <p>
+                Ditulis oleh: Edhie Purwanto
+                (Ketua Yayasan Budi Lukmanto).
+            </p>
+
+            <p>
+                Setiap orang dalam perjalanan kehidupannya
+                merupakan sebuah proses mencari makna.
+            </p>
+
+            <p>
+                Seorang anak ketika ditanya cita-citanya
+                seringkali menjawab, "Aku ingin menjadi dokter",
+                "Aku ingin menjadi tentara".
+            </p>
+
+            <p>
+                Makna sering diwujudkan dalam cita-cita,
+                karena dalam cita-cita itu mereka ingin
+                mengekspresikan makna dalam kehidupannya.
+            </p>
+
+            <p>
+                Namun untuk memahami makna dalam kehidupan,
+                diperlukan proses pemikiran dan introspeksi.
+            </p>
+        `
+    },
+
+
+    // ARTIKEL 2
+    {
+        judul: "Kecewa – Malu – Introspeksi",
+
+        gambar: "images/pribadi2.jpg",
+
+        penulis: "Edhie Purwanto (Ketua Yayasan Budi Lukmanto).",
+
+        ringkasan: `Setiap orang tentu menginginkan sesuatu yang lebih baik dalam perjalanan kehidupannya. Bermacam-macam bentuk keinginan dan cara mewujudkannya. Ada yang ingin menjadi pemimpin, ada pula yang ingin menjadi karyawan dengan jabatan lebih tinggi, baik di pegawai negeri maupun swasta, ada yang ingin...`,
+
+        isi: `
+            <p>
+                Ditulis oleh: Edhie Purwanto
+                (Ketua Yayasan Budi Lukmanto).
+            </p>
+
+            <p>
+                Setiap orang tentu menginginkan sesuatu
+                yang lebih baik dalam perjalanan kehidupannya.
+            </p>
+
+            <p>
+                Bermacam-macam bentuk keinginan dan cara
+                mewujudkannya. Ada yang ingin menjadi pemimpin,
+                ada pula yang ingin menjadi karyawan dengan
+                jabatan lebih tinggi, baik di pegawai negeri
+                maupun swasta.
+            </p>
+
+            <p>
+                Artikel ini mengangkat tema kekecewaan,
+                rasa malu, dan introspeksi dalam kehidupan.
+            </p>
+        `
+    },
+
+
+    // ARTIKEL 3
+    {
+        judul: "P = K * S",
+
+        gambar: "images/pribadi3.jpg",
+
+        penulis: "Edhie Purwanto (Ketua Yayasan Budi Lukmanto, Staf pengajar Universitas BINA NUSANTARA).",
+
+        ringkasan: `Huruf-huruf tersebut bukanlah merupakan kependekan dari nama sebuah partai, namun merupakan kependekan dari sebuah rumusan yang menurut saya memiliki makna cukup penting. Masing-masing huruf, P adalah kependekan dari kata Prestasi atau performance, sedang K adalah Kompetensi dan...`,
+
+        isi: `
+            <p>
+                Ditulis oleh: Edhie Purwanto
+                (Ketua Yayasan Budi Lukmanto,
+                Staf pengajar Universitas BINA NUSANTARA).
+            </p>
+
+            <p>
+                Huruf-huruf tersebut bukanlah merupakan
+                kependekan dari nama sebuah partai, namun
+                merupakan kependekan dari sebuah rumusan
+                yang menurut saya memiliki makna cukup penting.
+            </p>
+
+            <p>
+                Masing-masing huruf, P adalah kependekan
+                dari kata Prestasi atau performance,
+                sedang K adalah Kompetensi dan...
+            </p>
+        `
+    },
+
+
+    // ARTIKEL 4
+    {
+        judul: "Esensi Kepemimpinan",
+
+        gambar: "images/pribadi4.jpg",
+
+        penulis: "Edhie Purwanto (Ketua Yayasan Budi Lukmanto, Staf pengajar Universitas BINA NUSANTARA).",
+
+        ringkasan: `Pemimpin, baik organisasi bisnis maupun organisasi politik menjadi posisi cukup penting, dibutuhkan dan dapat dikatakan memiliki peran kunci. Keberadaannya menjadi bagian penting bagi keberhasilan sebuah organisasi atau perusahaan untuk mencapai sukses yang...`,
+
+        isi: `
+            <p>
+                Ditulis oleh: Edhie Purwanto
+                (Ketua Yayasan Budi Lukmanto,
+                Staf pengajar Universitas BINA NUSANTARA).
+            </p>
+
+            <p>
+                Pemimpin, baik organisasi bisnis maupun
+                organisasi politik menjadi posisi cukup penting,
+                dibutuhkan dan dapat dikatakan memiliki peran kunci.
+            </p>
+
+            <p>
+                Keberadaannya menjadi bagian penting bagi
+                keberhasilan sebuah organisasi atau perusahaan
+                untuk mencapai sukses yang...
+            </p>
+        `
+    },
+
+
+    // ARTIKEL 5
+    {
+        judul: "Konstituen",
+
+        gambar: "images/pribadi5.jpg",
+
+        penulis: "Edhie Purwanto (Ketua Yayasan Budi Lukmanto, Staf pengajar Universitas BINA NUSANTARA).",
+
+        ringkasan: `Sebilah pedang di tangan seseorang bisa memiliki fungsi bermacam-macam. Mulai dari memotong semak-semak untuk merapikan halaman, bertahan dari binatang liar, sebagai hiasan di dinding rumah, sampai bisa digunakan untuk ...`,
+
+        isi: `
+            <p>
+                Ditulis oleh: Edhie Purwanto
+                (Ketua Yayasan Budi Lukmanto,
+                Staf pengajar Universitas BINA NUSANTARA).
+            </p>
+
+            <p>
+                Sebilah pedang di tangan seseorang bisa
+                memiliki fungsi bermacam-macam.
+            </p>
+
+            <p>
+                Mulai dari memotong semak-semak untuk
+                merapikan halaman, bertahan dari binatang liar,
+                sebagai hiasan di dinding rumah, sampai bisa
+                digunakan untuk...
+            </p>
+        `
+    },
+
+
+    // ARTIKEL 6
+    {
+        judul: "Tantangan Kepemimpinan Era Milenium Ke Tiga",
+
+        gambar: "images/pribadi6.jpg",
+
+        penulis: "Edhie Purwanto (Ketua Yayasan Budi Lukmanto, Staf pengajar Universitas BINA NUSANTARA).",
+
+        ringkasan: `Seorang pernah mengeluh kepada saya tentang kualitas/produktivitas. SDM yang dimilikinya. Pendekatan ke-sisteman sudah dilakukan (Rekrutmen, imbal jasa, pelatihan, pengembangan). Infrastruktur/Rel sudah dibangun, di-evaluasi dan diperbaiki terus menerus bahkan diskusi...`,
+
+        isi: `
+            <p>
+                Ditulis oleh: Edhie Purwanto
+                (Ketua Yayasan Budi Lukmanto,
+                Staf pengajar Universitas BINA NUSANTARA).
+            </p>
+
+            <p>
+                Seorang pernah mengeluh kepada saya
+                tentang kualitas/produktivitas SDM
+                yang dimilikinya.
+            </p>
+
+            <p>
+                Pendekatan ke-sisteman sudah dilakukan
+                (Rekrutmen, imbal jasa, pelatihan,
+                pengembangan).
+            </p>
+
+            <p>
+                Infrastruktur/Rel sudah dibangun,
+                dievaluasi dan diperbaiki terus menerus
+                bahkan diskusi...
+            </p>
+        `
+    },
+
+
+    // ARTIKEL 7
+    {
+        judul: "Paradigma \"KITA\"",
+
+        gambar: "images/pribadi7.jpg",
+
+        penulis: "Edhie Purwanto (Ketua Yayasan Budi Lukmanto, Staf pengajar Universitas BINA NUSANTARA).",
+
+        ringkasan: `Buku Emotional Branding, The New Paradigm for Connecting Brand to People (Allworth Press, 2001), yang dibahas beberapa waktu lalu, bertujuan untuk membuat orang mengenal secara emosi sebuah produk, memberi ilham kepada...`,
+
+        isi: `
+            <p>
+                Ditulis oleh: Edhie Purwanto
+                (Ketua Yayasan Budi Lukmanto,
+                Staf pengajar Universitas BINA NUSANTARA).
+            </p>
+
+            <p>
+                Buku Emotional Branding, The New Paradigm
+                for Connecting Brand to People
+                (Allworth Press, 2001), yang dibahas
+                beberapa waktu lalu, bertujuan untuk
+                membuat orang mengenal secara emosi
+                sebuah produk, memberi ilham kepada...
+            </p>
+        `
+    },
+
+
+    // ARTIKEL 8
+    {
+        judul: "Keseimbangan",
+
+        gambar: "images/pribadi8.jpg",
+
+        penulis: "Edhie Purwanto (Ketua Yayasan Budi Lukmanto, Staf pengajar Universitas BINA NUSANTARA).",
+
+        ringkasan: `Pernah di muat di majalah Swa Sembada. Keseimbangan memiliki makna sangat dalam dan berlaku dalam setiap aspek kehidupan. Orang yang hidupnya seimbang cenderung lebih tenang. Orang seperti ini biasanya bukan tipe workaholic atau pekerja keras (hard...`,
+
+        isi: `
+            <p>
+                Ditulis oleh: Edhie Purwanto
+                (Ketua Yayasan Budi Lukmanto,
+                Staf pengajar Universitas BINA NUSANTARA).
+            </p>
+
+            <p>
+                Pernah dimuat di majalah Swa Sembada.
+            </p>
+
+            <p>
+                Keseimbangan memiliki makna sangat dalam
+                dan berlaku dalam setiap aspek kehidupan.
+            </p>
+
+            <p>
+                Orang yang hidupnya seimbang cenderung
+                lebih tenang. Orang seperti ini biasanya
+                bukan tipe workaholic atau pekerja keras
+                (hard...
+            </p>
+        `
+    }
+
+];
+
+
+// =====================================
+// MENAMPILKAN DAFTAR 8 ARTIKEL
+// =====================================
+
+function tampilDaftarPribadi() {
+
+    const list = document.getElementById("listArtikelPribadi");
+
+    list.innerHTML = "";
+
+    artikelPribadi.forEach((artikel, index) => {
+
+        list.innerHTML += `
+
+            <article class="pribadi-item">
+
+                <h2 class="pribadi-judul-artikel">
+
+                    <a href="#"
+                       onclick="bukaArtikelPribadi(${index}); return false;">
+
+                        ${artikel.judul}
+
+                    </a>
+
+                </h2>
+
+                <div class="pribadi-konten">
+
+                    <a href="#"
+                       class="pribadi-thumbnail"
+                       onclick="bukaArtikelPribadi(${index}); return false;">
+
+                        <img src="${artikel.gambar}"
+                             alt="${artikel.judul}">
+
+                    </a>
+
+                    <div class="pribadi-ringkasan">
+
+                        Ditulis oleh: ${artikel.penulis}
+                        ${artikel.ringkasan}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+
+    });
+
+}
+
+
+// =====================================
+// MEMBUKA DETAIL ARTIKEL
+// =====================================
+
+function bukaArtikelPribadi(index) {
+
+    const artikel = artikelPribadi[index];
+
+    document.getElementById("daftarPribadi").style.display = "none";
+
+    document.getElementById("detailPribadi").style.display = "block";
+
+    document.getElementById("breadcrumbPribadi").textContent =
+        artikel.judul;
+
+    document.getElementById("judulDetailPribadi").textContent =
+        artikel.judul;
+
+    // MENAMPILKAN GAMBAR BESAR
+    const gambarDetail =
+        document.getElementById("gambarDetailPribadi");
+
+    gambarDetail.src = artikel.gambar;
+    gambarDetail.alt = artikel.judul;
+    gambarDetail.style.display = "block";
+
+    document.getElementById("penulisDetailPribadi").textContent =
+        "Ditulis oleh: " + artikel.penulis;
+
+    document.getElementById("isiDetailPribadi").innerHTML =
+        artikel.isi;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// =====================================
+// KEMBALI KE DAFTAR ARTIKEL
+// =====================================
+
+function kembaliPribadi() {
+
+    document.getElementById("detailPribadi").style.display = "none";
+
+    document.getElementById("daftarPribadi").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// =====================================
+// JALANKAN DAFTAR ARTIKEL
+// =====================================
+
+tampilDaftarPribadi();
+
+</script>
+
+        </div>
+
+        <!-- KOLOM KANAN / SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- KALENDER -->
+            <section class="widget calendar-widget">
+
+                <h3>Kalender</h3>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                </div>
+
+            </section>
+
+            <!-- STATISTIK PENGUNJUNG -->
+            <section class="widget visitor-widget">
+
+                <h3>Pengunjung</h3>
+
+                <div class="visitor-row">
+                    <span>Pengunjung hari ini</span>
+                    <strong>309</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung kemarin</span>
+                    <strong>213</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung bulan ini</span>
+                    <strong>5,419</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Total Pengunjung</span>
+                    <strong>60,418</strong>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER COMPONENT -->
+<div data-include="components/footer.html"></div>
+
+<!-- COMPONENT LOADER -->
+<script src="js/include.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

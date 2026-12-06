@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Hep B Storytelling Page - Budi Lukmanto Foundation</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR COMPONENT -->
+<div data-include="components/navbar.html"></div> 
+
+<!-- HERO COMPONENT -->
+<div data-include="components/hero.html"></div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="main-layout">
+
+        <!-- KOLOM KIRI -->
+        <div class="main-left">
+            
+<!-- MAIN CONTENT: HEPATITIS IN ENGLISH -->
+
+<div class="english-wrapper">
+
+    <!-- DAFTAR ARTIKEL -->
+    <section id="daftarEnglish">
+
+        <h1 class="english-heading">Article In English</h1>
+        <p class="english-subheading">Article In English</p>
+
+        <div id="listArtikelEnglish"></div>
+
+    </section>
+
+    <!-- DETAIL ARTIKEL -->
+    <section id="detailEnglish" style="display: none;">
+
+        <div class="english-breadcrumb">
+            <a href="#" onclick="kembaliEnglish(); return false;">Home</a>
+            /
+            <a href="#" onclick="kembaliEnglish(); return false;">
+                Article In English
+            </a>
+            /
+            <span id="breadcrumbEnglish"></span>
+        </div>
+
+        <h1 id="judulDetailEnglish"
+            class="english-detail-judul"></h1>
+
+        <!-- GAMBAR DETAIL -->
+        <div class="english-detail-gambar">
+            <img id="gambarDetailEnglish" src="" alt="">
+        </div>
+
+        <div id="penulisDetailEnglish"
+             class="english-detail-penulis"></div>
+
+        <div id="isiDetailEnglish"
+             class="english-detail-isi"></div>
+
+        <div class="english-posted">
+            Posted in
+            <a href="#" onclick="kembaliEnglish(); return false;">
+                Article In English
+            </a>
+        </div>
+
+        <div class="english-navigasi">
+            <a href="#" onclick="kembaliEnglish(); return false;">
+                ← Back to Article In English
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// =====================================
+// DATA ARTIKEL HEPATITIS IN ENGLISH
+// =====================================
+
+const artikelEnglish = [
+
+    {
+        judul: "High Prevalence of Hepatitis B and C virus infections among rohingya refugees in Bangladesh: a growing Concern for the refugees and the Host Communities (Mohammad Ali dkk)",
+
+        gambar: "images/english1.jpg",
+
+        penulis: "Mohammad Ali, M.B.B.S, F.C.P.S, F.R.C.S, M Anisur Rahman, M.B.B.S, F.C.P.S, Henry Njuguna, M.B. Ch.B MPH, Salimur Rahman, Rabiul Hossain, Abu Sayeed, M.B.B.S, F.C.P.S, dan tim.",
+
+        ringkasan: "Written by: Mohammad Ali, M.B.B.S, F.C.P.S, F.R.C.S (1), M Anisur Rahman M.B.B.S, F.C.P.S (2), Henry Njuguna, MB. Ch.B MPH (3), Salimur Rahman M.B.B.S, F.C.P.S, F.R.C.P (4), Rabiul Hossain, M.B.B.S., M.C.P.S., F.C.P.S., F.R.C.P. (5), Abu Sayeed, M.B.B.S., F.C.P.S., M.D. (6), Faruque Ahmed, M.B.B.S., F.C.P.S., M.D., F.R.C.P. (7), Shahinul Alam, M.B.B.S., F.C.P.S.,...",
+
+        isi: `
+            <h2>High Prevalence of Hepatitis B and C Virus Infections Among Rohingya Refugees in Bangladesh</h2>
+
+            <p>
+                Written by: Mohammad Ali, M.B.B.S,
+                F.C.P.S, F.R.C.S, M Anisur Rahman,
+                Henry Njuguna, Salimur Rahman,
+                Rabiul Hossain, Abu Sayeed,
+                Faruque Ahmed, Shahinul Alam,
+                and other authors.
+            </p>
+
+            <p>
+                Artikel ini membahas prevalensi infeksi
+                virus Hepatitis B dan C pada pengungsi
+                Rohingya di Bangladesh serta perhatian
+                terhadap kondisi kesehatan para pengungsi
+                dan masyarakat di sekitarnya.
+            </p>
+
+            <p>
+                Isi lengkap artikel dapat ditambahkan
+                berdasarkan jurnal aslinya.
+            </p>
+        `
+    },
+
+    {
+        judul: "Pregnancy and Hepatitis B (Evangeline Wang)",
+
+        gambar: "images/english2.jpg",
+
+        penulis: "Evangeline Wang, Program Coordinator Contact Information: info@hepb.org.",
+
+        ringkasan: "Source: https://www.hepb.org/blog/ Date: Februari 24, 2021. Hepatitis B Foundation Author: Evangeline Wang, Program Coordinator Contact Information: info@hepb.org. The hepatitis B virus can cause an acute (lasting less than 6 months) or chronic (lifetime) infection. Chronic infection occurs in 90% of infants infected through mother-to-child transmission at birth; and about 50% of...",
+
+        isi: `
+            <h2>Pregnancy and Hepatitis B</h2>
+
+            <p>
+                Source: Hepatitis B Foundation.
+                Date: February 24, 2021.
+                Author: Evangeline Wang,
+                Program Coordinator.
+            </p>
+
+            <p>
+                Contact Information: info@hepb.org
+            </p>
+
+            <h3>Hepatitis B and Pregnancy</h3>
+
+            <p>
+                The hepatitis B virus can cause an acute
+                infection (lasting less than 6 months)
+                or chronic (lifetime) infection.
+            </p>
+
+            <p>
+                Chronic infection occurs in 90% of infants
+                infected through mother-to-child transmission
+                at birth; and about 50% of...
+            </p>
+
+            <p>
+                The complete article can be added using
+                the original source.
+            </p>
+        `
+    },
+
+    {
+        judul: "Recommendations of the Advisory Committee on Immunization Practices for Use of a Hepatitis B Vaccine with a Novel Adjuvant (Sarah Schillie, MD1; Aaron Harris, MD1; Ruth Link-Gelles, PhD1; José Romero, MD2; John Ward, MD1; Noele Nelson, MD1)",
+
+        gambar: "images/english3.jpg",
+
+        penulis: "Sarah Schillie, MD; Aaron Harris, MD; Ruth Link-Gelles, PhD; José Romero, MD; John Ward, MD; Noele Nelson, MD.",
+
+        ringkasan: "Recommendations of the Advisory Committee on Immunization Practices for Use of a Hepatitis B Vaccine with a Novel Adjuvant. Author: Sarah Schillie, MD1; Aaron Harris, MD1; Ruth Link-Gelles, PhD1; José Romero, MD2; John Ward, MD1; Noele Nelson, MD1. Source: Morbidity and Mortality Weekly Report, April 20, 2018 / Vol. 67 / No. 15 Hepatitis B (HepB)...",
+
+        isi: `
+            <h2>Recommendations of the Advisory Committee on Immunization Practices for Use of a Hepatitis B Vaccine with a Novel Adjuvant</h2>
+
+            <p>
+                Authors: Sarah Schillie, MD;
+                Aaron Harris, MD;
+                Ruth Link-Gelles, PhD;
+                José Romero, MD;
+                John Ward, MD;
+                Noele Nelson, MD.
+            </p>
+
+            <p>
+                Source: Morbidity and Mortality Weekly Report,
+                April 20, 2018 / Vol. 67 / No. 15.
+            </p>
+
+            <h3>Hepatitis B Vaccine Recommendations</h3>
+
+            <p>
+                This article discusses recommendations
+                from the Advisory Committee on Immunization
+                Practices regarding the use of a Hepatitis B
+                vaccine with a novel adjuvant.
+            </p>
+
+            <p>
+                The complete recommendations can be added
+                using the original publication.
+            </p>
+        `
+    },
+
+    {
+        judul: "Hepatitis B Update (reflection)",
+
+        gambar: "images/english4.jpg",
+
+        penulis: "Akhilesh Pandey, Senior Underwriter, Research and Manual Development.",
+
+        ringkasan: "Reflections Vol 44, May 4, 2018. RGA (Reinsurance Group of America, Incorporated). Author: Akhilesh Pandey Senior Underwriter, Research and Manual Development. RGA India. Abstract: Hepatitis B is one of the world's most prevalent infectious diseases today. The disease has been recognized for millennia, but the first actual breakthrough in understanding its etiology came more...",
+
+        isi: `
+            <h2>Hepatitis B Update (Reflection)</h2>
+
+            <p>
+                Source: Reflections Vol 44,
+                May 4, 2018.
+                RGA (Reinsurance Group of America, Incorporated).
+            </p>
+
+            <p>
+                Author: Akhilesh Pandey,
+                Senior Underwriter, Research and
+                Manual Development, RGA India.
+            </p>
+
+            <h3>Abstract</h3>
+
+            <p>
+                Hepatitis B is one of the world's most
+                prevalent infectious diseases today.
+                The disease has been recognized for millennia,
+                but the first actual breakthrough in
+                understanding its etiology came more...
+            </p>
+
+            <p>
+                The complete article can be added using
+                the original publication.
+            </p>
+        `
+    }
+
+];
+
+
+// =====================================
+// MENAMPILKAN DAFTAR ARTIKEL
+// =====================================
+
+function tampilDaftarEnglish() {
+
+    const list = document.getElementById("listArtikelEnglish");
+
+    list.innerHTML = "";
+
+    artikelEnglish.forEach((artikel, index) => {
+
+        list.innerHTML += `
+
+            <article class="english-item">
+
+                <h2 class="english-judul-artikel">
+
+                    <a href="#"
+                       onclick="bukaArtikelEnglish(${index}); return false;">
+
+                        ${artikel.judul}
+
+                    </a>
+
+                </h2>
+
+                <div class="english-konten">
+
+                    <a href="#"
+                       class="english-thumbnail"
+                       onclick="bukaArtikelEnglish(${index}); return false;">
+
+                        <img src="${artikel.gambar}"
+                             alt="${artikel.judul}"
+                             onerror="this.style.display='none';">
+
+                    </a>
+
+                    <div class="english-ringkasan">
+
+                        ${artikel.ringkasan}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+
+    });
+
+}
+
+
+// =====================================
+// MEMBUKA DETAIL ARTIKEL
+// =====================================
+
+function bukaArtikelEnglish(index) {
+
+    const artikel = artikelEnglish[index];
+
+    document.getElementById("daftarEnglish").style.display = "none";
+
+    document.getElementById("detailEnglish").style.display = "block";
+
+    document.getElementById("breadcrumbEnglish").textContent = artikel.judul;
+
+    document.getElementById("judulDetailEnglish").textContent = artikel.judul;
+
+    // MENAMPILKAN GAMBAR DETAIL
+    const gambarDetail = document.getElementById("gambarDetailEnglish");
+
+    gambarDetail.src = artikel.gambar;
+    gambarDetail.alt = artikel.judul;
+    gambarDetail.style.display = "block";
+
+    document.getElementById("penulisDetailEnglish").textContent = artikel.penulis;
+
+    document.getElementById("isiDetailEnglish").innerHTML = artikel.isi;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// =====================================
+// KEMBALI KE DAFTAR ARTIKEL
+// =====================================
+
+function kembaliEnglish() {
+
+    document.getElementById("detailEnglish").style.display = "none";
+
+    document.getElementById("daftarEnglish").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// JALANKAN DAFTAR ARTIKEL
+
+tampilDaftarEnglish();
+
+</script>
+
+        </div>
+
+        <!-- KOLOM KANAN / SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- KALENDER -->
+            <section class="widget calendar-widget">
+
+                <h3>Kalender</h3>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                </div>
+
+            </section>
+
+            <!-- STATISTIK PENGUNJUNG -->
+            <section class="widget visitor-widget">
+
+                <h3>Pengunjung</h3>
+
+                <div class="visitor-row">
+                    <span>Pengunjung hari ini</span>
+                    <strong>309</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung kemarin</span>
+                    <strong>213</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung bulan ini</span>
+                    <strong>5,419</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Total Pengunjung</span>
+                    <strong>60,418</strong>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER COMPONENT -->
+<div data-include="components/footer.html"></div>
+
+<!-- COMPONENT LOADER -->
+<script src="js/include.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

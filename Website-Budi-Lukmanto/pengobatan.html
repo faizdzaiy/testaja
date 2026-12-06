@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Hep B Storytelling Page - Budi Lukmanto Foundation</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR COMPONENT -->
+<div data-include="components/navbar.html"></div>
+
+<!-- HERO COMPONENT -->
+<div data-include="components/hero.html"></div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="main-layout">
+
+        <!-- KOLOM KIRI -->
+        <div class="main-left">
+            
+<!-- KONTEN PENGOBATAN HEPATITIS -->
+<div class="pengobatan-wrapper">
+
+    <!-- DAFTAR ARTIKEL -->
+    <section id="daftarPengobatan">
+
+        <h1 class="pengobatan-heading">Pengobatan Hepatitis</h1>
+        <p class="pengobatan-subheading">Pengobatan</p>
+
+        <div id="listArtikel"></div>
+
+    </section>
+
+    <!-- DETAIL ARTIKEL -->
+    <section id="detailPengobatan" style="display:none;">
+
+        <div class="pengobatan-breadcrumb">
+            <a href="#" onclick="kembaliPengobatan();return false;">Home</a>
+            /
+            <a href="#" onclick="kembaliPengobatan();return false;">Pengobatan</a>
+            /
+            <span id="breadcrumbJudul"></span>
+        </div>
+
+        <h1 id="detailJudulPengobatan" class="detail-pengobatan-judul"></h1>
+
+        <!-- GAMBAR ARTIKEL DETAIL -->
+        <div class="pengobatan-detail-gambar">
+            <img id="gambarDetailPengobatan" src="" alt="">
+        </div>
+
+        <div class="detail-pengobatan-penulis" id="detailPenulis"></div>
+
+        <div class="detail-pengobatan-isi" id="detailIsiPengobatan"></div>
+
+        <div class="pengobatan-posted">
+            Posted in
+            <a href="#" onclick="kembaliPengobatan();return false;">
+                Pengobatan
+            </a>
+        </div>
+
+        <div class="pengobatan-navigasi">
+            <a href="#" onclick="kembaliPengobatan();return false;">
+                ← Pengobatan Hepatitis
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+// DATA ARTIKEL PENGOBATAN
+const artikelPengobatan = [
+
+{
+judul: "Kuantifikasi HBsAg Sebagai Kriteria Penghentian Terapi Pada Pasien Hepatitis B Kronik HBeAg Negatif yang Mendapat Terapi Analog Nukleosida/Nukleotida (Irene Purnamawati)",
+
+gambar: "images/artikel-1.jpg",
+
+penulis: "Evidence Based Case Report. Ditulis oleh Irene Purnamawati (1306399752). Divisi Hepatobilier, Departemen Ilmu Penyakit Dalam Fakultas Kedokteran Universitas Indonesia, Rumah Sakit Cipto Mangunkusumo – Jakarta. April 2015",
+
+ringkasan: "Evidence Based Case Report. Ditulis oleh Irene Purnamawati. Divisi Hepatobilier, Departemen Ilmu Penyakit Dalam Fakultas Kedokteran Universitas Indonesia, Rumah Sakit Cipto Mangunkusumo – Jakarta. April 2015.",
+
+isi: `
+<h2>PENDAHULUAN</h2>
+
+<p>Infeksi virus hepatitis B masih merupakan masalah kesehatan utama di Indonesia maupun di dunia. Diperkirakan prevalensi hepatitis B pada populasi sehat di Indonesia mencapai 4 – 20,3%, sedangkan prevalensi penderita hepatitis B di dunia berkisar antara 350 – 400 juta penduduk. Infeksi hepatitis B yang tidak diterapi dengan baik dapat berkembang menjadi sirosis dan karsinoma hepatoselular.1</p>
+
+<p>Pasien dengan infeksi hepatitis B kronik bisa merupakan HBeAg positif atau HBeAg negatif. HBeAg menunjukkan replikasi virus yang aktif dan sering kali didapatkan kadar HBV DNA yang tinggi. Pada pasien hepatitis B dengan HBeAg negatif, respon terapi jangka panjang lebih sulit diprediksi dan lebih sering dijumpai relaps.1</p>
+
+<p>Saat ini pengobatan hepatitis B dapat dilakukan dengan pemberian peg-interferon atau dengan analog nukleosida/nukleotida. Peg-interferon memiliki kelebihan lama terapi yang terbatas, maksimal 48 minggu, dengan kemungkinan seroklirens HBsAg yang lebih baik. Sedangkan terapi menggunakan analog nukleosida/nukleotida (NA) umumnya diberikan dalam jangka panjang dengan kemungkinan relaps virologis yang cukup tinggi setelah penghentian terapi.2</p>
+
+<p>Sesuai pedoman dari Perhimpunan Peneliti Hati Indonesia (PPHI), Asian Pacific Association for the Study of the Liver (APASL), dan European Association for the Study of the Liver (EASL), pada pasien hepatitis B HBeAg positif terapi NA dapat dihentikan 12 bulan setelah mengalami serokonversi HBeAg dengan HBV DNA tidak terdeteksi.1,3,4</p>
+
+<p>Sedangkan untuk pasien hepatitis B HBeAg negatif, PPHI dan APASL merekomendasikan penghentian terapi NA setelah lama terapi minimal dua tahun dengan pemeriksaan HBV DNA tidak terdeteksi pada tiga pemeriksaan dalam jangka waktu enam bulan.1,3 Namun, beberapa studi melaporkan tingginya angka relaps pasca penghentian terapi menggunakan pedoman tersebut, yaitu 45% dan 91% satu tahun pasca penghentian terapi.5,6</p>
+
+<p>American Association for the Study of Liver Diseases (AASLD) dan EASL merekomendasikan penghentian terapi pada hepatitis B HBeAg negatif setelah terjadi seroklirens HBsAg.4,7 Kendalanya adalah seroklirens HBsAg relatif jarang terjadi, hanya sekitar 0-3% pada terapi NA selama satu tahun dan 0-10% pada terapi NA selama 5 tahun.2 Oleh karena itu, dibutuhkan pemeriksaan alternatif yang dapat dijadikan pedoman penghentian terapi pada hepatitis B kronik HBeAg negatif.2</p>
+
+<p>Pemeriksaan HBsAg kuantitatif telah terbukti dapat membantu memprediksi keberhasilan terapi hepatitis B menggunakan peg-interferon, baik pada kelompok HBeAg positif maupun negatif. Pada hepatitis B kronik HBeAg negatif yang mendapat terapi peginterferon, penurunan kadar HBsAg serum telah terbukti dapat memprediksi terjadinya respon virologis maupun seroklirens HBsAg.8 Namun, bagaimana pengaruhnya pada pasien yang mendapat terapi NA masih belum diketahui dengan pasti.</p>
+
+<h2>ILUSTRASI KASUS</h2>
+
+<p>Pasien laki-laki 35 tahun rutin berobat ke poliklinik hepatologi RSCM untuk penyakit hepatitis B. Dari rekam medis didapatkan HBeAg saat pasien pertama kali berobat nonreaktif dan USG abdomen terakhir menunjukkan gambaran chronic liver disease dengan hasil fibroscan F2. Pasien sudah dua tahun terakhir rutin minum obat telbivudin 1×600 mg dan saat ini menanyakan sampai kapan dia harus minum obat karena satu tahun terakhir pemeriksaan HBV DNA sudah tidak terdeteksi.</p>
+
+<h3>Pertanyaan Klinis</h3>
+
+<p>Dari ilustrasi kasus di atas timbul pertanyaan apakah HBsAg kuantifikasi dapat digunakan sebagai panduan kapan sebaiknya terapi analog nukleosida/nukleotida dapat dihentikan pada pasien hepatitis B kronik dengan HBeAg negatif.</p>
+
+<p><strong>P:</strong> Pasien hepatitis B HBeAg negatif</p>
+<p><strong>I:</strong> Pemeriksaan HBsAg kuantifikasi</p>
+<p><strong>C:</strong> Tak ada</p>
+<p><strong>O:</strong> Penghentian terapi analog nukleosida/nukleotida</p>
+
+<h2>METODE</h2>
+
+<h3>Metode Penelusuran</h3>
+
+<p>Pencarian literatur untuk menjawab pertanyaan klinis tersebut dilakukan menggunakan mesin pencari di situs Pubmed dan Cochrane pada tanggal 12 April 2015 dengan kata kunci (HBsAg quantification OR HBsAg quantitative OR “HBsAg levels”) AND (stop OR cessation OR offtherapy OR off-treatment OR discontinuation) AND HBeAg-negative NOT (peginterferon[Title]) NOT (interferon[Title]).</p>
+
+<p>Penelusuran awal tersebut menghasilkan sembilan artikel, tiga di antaranya adalah artikel review sehingga dieksklusi. Dari enam artikel sisanya tersebut, dilakukan abstract review dan didapatkan tiga literatur yang dapat menjawab pertanyaan klinis.</p>
+
+<h3>Telaah Kritis</h3>
+
+<p>Penilaian jurnal dilakukan menggunakan alat bantu yang diunduh dari situs Center of Evidence Based Medicine. Hasilnya ditampilkan pada tabel di bawah.</p>
+
+<p>Setelah menelaah artikel tersebut kami simpulkan bahwa studi-studi di atas memiliki validitas yang baik. Studi tersebut juga dapat diaplikasikan mengingat karakteristik sampel pada studi-studi tersebut mirip dengan pasien-pasien di Indonesia. Hasil penelitian dari studi-studi tersebut akan dibahas di bab selanjutnya.</p>
+
+<h2>HASIL</h2>
+
+<h2>DISKUSI</h2>
+
+<p>Terapi NA telah diketahui efektif dalam menekan replikasi virus hepatitis B. Namun, relaps virologis pasca penghentian terapi masih sering terjadi karena masih adanya covalently closed circular DNA (cccDNA) di hepatosit, yaitu suatu petanda replikasi virus intrahepatik.11 Pemeriksaan HBsAg kuantitatif telah diketahui memiliki korelasi dengan konsentrasi cccDNA di hati.</p>
+
+<p>Penurunan kadar HBsAg pada pasien yang mendapat terapi peginterferon dapat menandakan berhasilnya kontrol imun terhadap virus hepatitis B, sehingga dapat digunakan untuk memprediksi respon terapi.11,12</p>
+
+<p>Studi-studi yang dibahas di atas merupakan studi-studi yang dilakukan di Asia dimana genotip virus hepatitis B yang dominan adalah genotip B dan C (Seto WK et al tidak mencantumkan genotip virus dalam laporannya). Rerata usia sampel penelitian Chen CH et al sedikit lebih muda dibandingkan sampel Chan HLY et al dan Seto WK et al, yaitu 48 tahun, 56 tahun, 53 tahun berturut-turut.</p>
+
+<p>Ketiga studi memiliki baseline kadar HBV DNA yang hampir sama, yaitu 5 log IU/ml pada studi Chen CH et al, 5,8 log IU/ml pada studi Chan HYL et al, dan 2,8 x 5 log IU/ml pada studi Seto WK. Begitu juga dengan baseline kadar HBsAg, yaitu 3,1 log IU/ml pada Chen CH et al, 3,2 log IU/ml pada Chan HYL, dan 3,05 IU/ml pada Seto WK et al.</p>
+
+<p>Chan HYL et al dan Chen CH et al melihat respon terapi lamivudine sedangkan Seto WK et al melihat respon terapi entecavir dengan rerata durasi terapi ketiga studi tersebut lebih dari dua tahun dan follow-up pasca penghentian terapi minimal satu tahun.</p>
+
+<p>Dari studi yang dilakukan oleh Chan HLY et al, kadar HBsAg di akhir terapi lamivudine dan penurunan kadar HBsAg di akhir terapi dibandingkan baseline pada pasien dengan infeksi hepatitis B HBeAg negatif dapat memprediksi terjadinya sustained response pada 12 bulan pasca terapi.</p>
+
+<p>Pasien dengan kadar HBsAg < 100 IU/ml atau penurunan kadar HBsAg > 1 log memiliki sensitivitas 78% dan spesifisitas 96% untuk mengalami sustained response 12 bulan pasca terapi.</p>
+
+<p>Nilai cut-off tersebut tidak jauh berbeda dengan penelitian yang dilakukan oleh Chen CH et al, dimana kadar HBsAg di akhir terapi < 200 IU/ml dapat memprediksi relaps virologis dengan sensitivitas 97% dan spesifisitas 73%.</p>
+
+<p>Hasil yang berbeda didapat oleh Seto WK et al dimana tidak ditemukan hubungan yang signifikan antara kadar HBsAg saat terapi entecavir dimulai, saat terapi dihentikan, ataupun rerata penurunan HBsAg dengan kejadian relaps virologis.</p>
+
+<p>Kekurangan dari studi yang dilakukan oleh Chan HLY et al dibandingkan dua studi lainnya adalah jumlah sampel yang relatif lebih sedikit, yaitu 53 sampel, dibandingkan 105 dan 184 sampel pada studi Chen CH et al dan Seto WK et al berturut-turut.</p>
+
+<p>Selain itu, durasi follow-up studi Chan HYL et al juga relatif lebih singkat dimana hanya melihat sustained response pada 12 bulan pasca penghentian terapi, sedangkan Chen CH et al melihat sustained response hingga enam tahun pasca penghentian terapi dan Seto et al 48 minggu pasca penghentian terapi.</p>
+
+<p>Adanya perbedaan tersebut mungkin yang menyebabkan adanya ketidaksamaan hasil pada studi-studi tersebut.</p>
+
+<p>Hal lain yang mungkin dapat menjelaskan perbedaan hasil penelitian dari studi-studi di atas adalah definisi relaps virologis yang dipakai sedikit berbeda, dimana Chen CH et al menggunakan kriteria HBV DNA > 2000 IU/ml pada dua pemeriksaan berurut-turut dengan selang waktu minimal tiga bulan, sedangkan Seto WK et al menggunakan kriteria HBV DNA > 2000 IU/ml saja.</p>
+
+<p>Berdasarkan data-data di atas, kadar HBsAg mungkin berguna dalam memprediksi reaktivasi virus setelah penghentian terapi nukleosida/nukleotida pada pasien hepatitis B kronik HBeAg negatif, namun masih diperlukan penelitian lebih lanjut mengenai hal tersebut.</p>
+
+<h2>KESIMPULAN</h2>
+
+<p>Studi-studi mengenai peran HBsAg kuantitatif dalam memprediksi relaps virologis pasca penghentian terapi analog nukleosida/nukleotida pada pasien hepatitis B kronik dengan HBeAg negatif masih memberikan hasil yang berbeda-beda.</p>
+
+<p>Oleh karena itu, penelitian lebih lanjut masih dibutuhkan untuk mengetahui peran HBsAg kuantitatif dalam membantu menentukan kriteria penghentian terapi pada pasien hepatitis B kronik HBeAg negatif.</p>
+
+<h2>DAFTAR PUSTAKA</h2>
+
+<ol>
+<li>Perhimpunan Peneliti Hati Indonesia. Konsensus nasional penatalaksanaan hepatitis B Jakarta; 2012.</li>
+<li>Pérez – Cameo C, Pons M, Esteban R. New therapeutic perspectives in HBV: when to stop NAs. Liver Int. 2014 Feb; 34: p. 46-53.</li>
+<li>Liaw YF, Kao JH, Piratvisuth T, Chan HLY, Chien RN, Liu CJ, et al. Asian – Pacific consensus statement on the management of chronic hepatitis B: a 2012 update. Hepatol Int. 2012; 6: p. 531-61.</li>
+<li>European Association for the Study of the Liver. EASL clinical practice guidelines: management of chronic hepatitis B virus infection. J Hepatol. 2012; 57: p. 167 – 85.</li>
+<li>Seto WK, Hui AJ, Wong VWS, Wong GLH, Liu KSH, Lai CL, et al. Treatment cessation of entecavir in Asian patients with hepatitis B e antigen negative chronic hepatitis B: a multicentre prospective study. Gut. 2015 Apr; 64(4): p. 667 – 72.</li>
+<li>Jeng WJ, Sheen IS, Chen YC, Hsu CW, Chien RN, Chu CM, et al. Off – therapy durability of response to entecavir therapy in hepatitis B e antigen – negative chronic hepatitis B patients. Hepatology. 2013 Dec; 58(6): p. 1888 – 96.</li>
+<li>Lok ASF, McMahon BJ. Chronic hepatitis B: update 2009. Hepatol. 2009 September; 50(3): p. 1 – 36.</li>
+<li>Viganò M, Invernizzi F, Lampertico P. Optimal therapy of chronic hepatitis B: how do I treat my HbeAg – negative patients? Liver Int. 2015 Jan; 35: p. 107 – 13.</li>
+<li>Chan HLY, Wong GLH, Chim AML, Chan HY, Chu SHT, Wong VWS. Prediction of off – treatment response to lamivudine by serum hepatitis B surface antigen quantification in hepatitis B e antigen-negative patients. Antivir Ther. 2011; 16(8): p. 1249 – 57.</li>
+<li>Chen CH, Lu SN, Hung CH, Wang JH, Hu TH, Changchien CS, et al. The role of hepatitis B surface antigen quantification in predicting HBsAg loss and HBV relapse after discontinuation of lamivudine treatment. Journal of Hepatology. 2014; 61: p. 12 – 22.</li>
+<li>Chen CH, Chiu YC, Lu SN, Lee CM, Jing – Houng Wang THH, Hung CJ. Serum hepatitis B surface antigen levels predict treatment response to nucleos(t)ide analogues. World J Gastroenterol. 2014 June 28; 20(24): p. 7686 – 95.</li>
+<li>Hadziyannis E, Hadziyann is SJ. Hepatitis B surface antigen quantification in chronic hepatitis B and its clinical utility. Gastroenterol Hepatol. 2014; 8(2): p. 185 – 95.</li>
+</ol>
+`
+},
+
+{
+judul: "Pengembangan Kandidat Senyawa Obat Turunan (Firdayani dkk)",
+
+gambar: "images/artikel-2.jpg",
+
+penulis: "Firdayani dkk",
+
+ringkasan: "Sumber Prosiding INSinas 2012. Ditulis oleh Firdayani, Riliawanati, Susi Kusumaningrum, Mutia Hardhinyuna, Siska Andrina Kusumastuti, Asep Saepudin, Pertamawati, Hasan, Kara Fabiola, Harry Noviardi, Didin Mujahidin, Rukman Hertadi, dan Muhammad Ali Zulfikar. Informasi artikel mengikuti tampilan daftar."
+},
+
+{
+judul: "Aspek Farmakokinetika Klinik Obat-obat Yang Digunakan Pada Pasien Sirosis Hati (Ira Oktaviani Rz)",
+
+gambar: "images/artikel-3.jpg",
+
+penulis: "Ira Oktaviani Rz",
+
+ringkasan: "Ditulis oleh Ira Oktaviani Rz. Penelitian di Bangsal Interna RSUP Dr. M. Djamil Padang, periode Oktober 2011 – Januari 2012. Informasi artikel mengikuti tampilan daftar."
+},
+
+{
+judul: "Nucleotide Analogs for Patients with HBV-Related Hepatocellular Carcinoma Increase the Survival Rate through Improved Liver Function (Prima Yuriandono)",
+
+gambar: "images/artikel-4.jpg",
+
+penulis: "Prima Yuriandono",
+
+ringkasan: "Sumber EBCR – Evidance-Based Case Report – Oktober 2012. Ditulis oleh David Santosa, Divisi Hepatologi Program Pendidikan Dokter Spesialis Penyakit Dalam Departemen Ilmu Penyakit Dalam Fakultas Kedokteran Universitas Indonesia – Jakarta. Informasi artikel mengikuti tampilan daftar."
+}
+
+];
+
+
+// MEMBUAT DAFTAR ARTIKEL
+function tampilDaftarPengobatan() {
+
+    const list = document.getElementById("listArtikel");
+
+    list.innerHTML = "";
+
+    artikelPengobatan.forEach((artikel, index) => {
+
+        list.innerHTML += `
+        <article class="pengobatan-item">
+
+            <h2 class="pengobatan-judul-artikel">
+                <a href="#" onclick="bukaArtikelPengobatan(${index});return false;">
+                    ${artikel.judul}
+                </a>
+            </h2>
+
+            <div class="pengobatan-konten">
+
+                <a href="#" class="pengobatan-thumbnail"
+                   onclick="bukaArtikelPengobatan(${index});return false;">
+
+                    <img src="${artikel.gambar}"
+                         alt="${artikel.judul}"
+                         onerror="this.style.display='none';">
+
+                </a>
+
+                <div class="pengobatan-ringkasan">
+                    ${artikel.ringkasan}
+                </div>
+
+            </div>
+
+        </article>
+        `;
+
+    });
+
+}
+
+
+// MEMBUKA DETAIL ARTIKEL
+function bukaArtikelPengobatan(index) {
+
+    const artikel = artikelPengobatan[index];
+
+    document.getElementById("daftarPengobatan").style.display = "none";
+
+    document.getElementById("detailPengobatan").style.display = "block";
+
+    document.getElementById("breadcrumbJudul").textContent = artikel.judul;
+
+    document.getElementById("detailJudulPengobatan").textContent = artikel.judul;
+
+    // MENAMPILKAN GAMBAR ARTIKEL DETAIL
+    const gambarDetail = document.getElementById("gambarDetailPengobatan");
+
+    gambarDetail.src = artikel.gambar;
+    gambarDetail.alt = artikel.judul;
+    gambarDetail.style.display = "block";
+
+    document.getElementById("detailPenulis").textContent = artikel.penulis || "";
+
+    document.getElementById("detailIsiPengobatan").innerHTML =
+        artikel.isi || `<p>${artikel.ringkasan}</p>`;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// KEMBALI KE DAFTAR
+function kembaliPengobatan() {
+
+    document.getElementById("detailPengobatan").style.display = "none";
+
+    document.getElementById("daftarPengobatan").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// JALANKAN DAFTAR ARTIKEL
+tampilDaftarPengobatan();
+
+</script>
+
+        </div>
+
+        <!-- KOLOM KANAN / SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- KALENDER -->
+            <section class="widget calendar-widget">
+
+                <h3>Kalender</h3>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                </div>
+
+            </section>
+
+            <!-- STATISTIK PENGUNJUNG -->
+            <section class="widget visitor-widget">
+
+                <h3>Pengunjung</h3>
+
+                <div class="visitor-row">
+                    <span>Pengunjung hari ini</span>
+                    <strong>309</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung kemarin</span>
+                    <strong>213</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung bulan ini</span>
+                    <strong>5,419</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Total Pengunjung</span>
+                    <strong>60,418</strong>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER COMPONENT -->
+<div data-include="components/footer.html"></div>
+
+<!-- COMPONENT LOADER -->
+<script src="js/include.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

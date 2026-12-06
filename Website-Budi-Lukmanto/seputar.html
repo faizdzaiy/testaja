@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Hep B Storytelling Page - Budi Lukmanto Foundation</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR COMPONENT -->
+<div data-include="components/navbar.html"></div>
+
+<!-- HERO COMPONENT -->
+<div data-include="components/hero.html"></div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+    <div class="main-layout">
+
+        <!-- KOLOM KIRI -->
+        <div class="main-left">
+
+            <div class="hepatitis-wrapper">
+
+                <!-- DAFTAR ARTIKEL -->
+                <section id="daftarArtikel">
+
+                    <h1 class="hepatitis-heading">
+                        Seputar Hepatitis
+                    </h1>
+
+                    <p class="hepatitis-subheading">
+                        Artikel
+                    </p>
+
+                    <div id="artikelContainer"></div>
+
+                </section>
+
+                <!-- DETAIL ARTIKEL -->
+                <section id="detailArtikel" style="display:none;">
+
+                    <div class="artikel-breadcrumb">
+                        <a href="index.html">Home</a> /
+                        <a href="#" onclick="kembaliArtikel(); return false;">
+                            Seputar Hepatitis
+                        </a> /
+                        <span id="breadcrumbJudul"></span>
+                    </div>
+
+                    <h1 class="detail-heading" id="detailJudul"></h1>
+
+                    <p class="detail-penulis" id="detailPenulis"></p>
+
+                    <img id="detailGambar"
+                         class="detail-image"
+                         src=""
+                         alt="Gambar artikel">
+
+                    <div class="detail-content" id="detailIsi"></div>
+
+                    <div class="artikel-posted">
+                        Posted in
+                        <a href="#" onclick="kembaliArtikel(); return false;">
+                            Seputar Hepatitis
+                        </a>
+                    </div>
+
+                    <div class="artikel-navigation">
+                        <a href="#" id="artikelSebelumnya"
+                           onclick="navigasiArtikel(-1); return false;">
+                            ← Artikel Sebelumnya
+                        </a>
+
+                        <a href="#" id="artikelBerikutnya"
+                           onclick="navigasiArtikel(1); return false;">
+                            Artikel Berikutnya →
+                        </a>
+                    </div>
+
+                </section>
+
+            </div>
+
+<script>
+
+// DATA ARTIKEL HEPATITIS
+const artikelHepatitis = [
+
+    {
+        judul: "Penatalaksanaan Infeksi Hepatitis B (Budi Widodo, Amie V)",
+        gambar: "images/artikel/penatalaksanaan-hepatitis-b.jpg",
+
+        penulis: "Budi Widodo, Amie V. Divisi Gastroentero-Hepatologi – Departemen Ilmu Penyakit Dalam. Fakultas Kedokteran Universitas Airlangga – RSUD Dr. Soetomo. Surabaya – 2013",
+
+        ringkasan: "Infeksi virus hepatitis B (VHB) merupakan salah satu masalah kesehatan utama di dunia. Deteksi dini dan penatalaksanaan yang tepat diperlukan untuk mencegah komplikasi penyakit hati.",
+
+        isi: `
+        <h2>Pendahuluan</h2>
+
+        <p>
+        Infeksi virus hepatitis B (VHB) adalah salah satu masalah
+        kesehatan utama di dunia. Diperkirakan lebih dari 2 milyar
+        penduduk di dunia terinfeksi virus hepatitis B dan 400 juta
+        penduduk terkena infeksi kronis. Prevalensi tertinggi
+        didapatkan di negara berkembang termasuk Indonesia.
+        </p>
+
+        <p>
+        Di Indonesia angka pengidap hepatitis B pada populasi sehat
+        diperkirakan mencapai 4–20,3% (di luar pulau Jawa lebih
+        tinggi daripada di Jawa).
+        </p>
+
+        <p>
+        Infeksi virus hepatitis B kronik dapat berkembang menjadi
+        sirosis hati (SH) dan karsinoma hepatoseluler (KHS).
+        Meskipun tidak semua penderita dengan infeksi hepatitis B
+        kronik akan berkembang menjadi SH atau KHS, namun
+        komplikasi ini dapat menyebabkan kematian.
+        </p>
+
+        <p>
+        Diharapkan dengan deteksi dan terapi dini dapat menurunkan
+        morbiditas dan mortalitas infeksi hepatitis B kronik.
+        </p>
+
+        <h2>Perjalanan Penyakit Infeksi Hepatitis B</h2>
+
+        <p>
+        Virus hepatitis B merupakan virus DNA yang berasal dari
+        keluarga hepadnaviridae. Partikel Dane atau virion adalah
+        VHB yang utuh, terdapat dalam jumlah 10<sup>7</sup>–
+        10<sup>9</sup> virion/mL serum penderita.
+        </p>
+
+        <p>
+        Selubung luar terdiri atas hepatitis B surface antigen
+        (HBsAg), sedangkan selubung dalam (nukleokapsid/core)
+        terdiri dari hepatitis B core antigen (HBcAg).
+        </p>
+
+        <p>
+        Penularan infeksi VHB melalui jalur perinatal, perkutan,
+        hubungan seksual, dan hubungan dekat antarindividu melalui
+        luka terbuka. Di daerah endemik seperti Indonesia,
+        sebagian besar infeksi didapatkan saat perinatal atau
+        masa anak-anak, sehingga banyak didapatkan infeksi
+        hepatitis B kronis.
+        </p>
+
+        <p>
+        VHB tidak sitopatik. Kerusakan hati pada infeksi virus
+        hepatitis disebabkan interaksi antara virus, hepatosit,
+        dan respons imun penderita.
+        </p>
+
+        <p>
+        Pajanan terhadap VHB akan menyebabkan hepatitis akut
+        yang kemudian sembuh secara spontan dan membentuk
+        kekebalan terhadap penyakit ini atau berkembang menjadi
+        kronik. Infeksi hepatitis B dikatakan kronis jika
+        didapatkan HBsAg yang positif selama 6 bulan atau lebih.
+        </p>
+
+        <p>
+        Perjalanan alamiah infeksi hepatitis B kronik dibedakan
+        menjadi empat fase, yaitu fase immune tolerance,
+        immune clearance, inactive HBsAg carrier state,
+        dan reactivation of HBV replication atau
+        HBe-negative chronic hepatitis.
+        </p>
+
+        <h2>Diagnosis</h2>
+
+        <p>
+        Diagnosis infeksi VHB ditegakkan secara klinis dan
+        laboratoris. Pemeriksaan laboratorium meliputi
+        pemeriksaan biokimia dan serologi, serta biopsi hati
+        jika diperlukan.
+        </p>
+
+        <p>
+        Pada infeksi hepatitis akut didapatkan peningkatan
+        ALT lebih tinggi daripada AST. Selain itu dapat
+        ditemukan IgM anti-HBc, HBeAg, dan DNA VHB.
+        Pada infeksi hepatitis B kronik, IgM anti-HBc
+        umumnya negatif.
+        </p>
+
+        <p>
+        Infeksi hepatitis B kronik biasanya asimtomatik
+        sampai terjadi kerusakan hati yang parah. Oleh karena
+        itu diperlukan skrining dan deteksi dini untuk
+        mencegah komplikasi.
+        </p>
+
+        <h2>Terapi</h2>
+
+        <p>
+        Sebelum memulai terapi infeksi VHB harus dilakukan
+        evaluasi pre-terapi. Tujuannya adalah menemukan
+        hubungan kausal infeksi kronik VHB dengan penyakit
+        hati, menilai derajat kerusakan sel hati, menemukan
+        penyakit komorbid atau koinfeksi, serta menentukan
+        waktu dimulainya terapi.
+        </p>
+
+        <p>
+        Tujuan utama terapi infeksi VHB kronik adalah
+        menekan replikasi virus.
+        </p>
+
+        <h3>Indikasi terapi</h3>
+
+        <ol>
+            <li>Kadar DNA VHB serum.</li>
+            <li>HBeAg.</li>
+            <li>Nilai ALT atau SGPT.</li>
+            <li>Gambaran histologi hati.</li>
+        </ol>
+
+        <p>
+        Pada penderita dengan HBeAg positif, terapi dimulai
+        berdasarkan kadar DNA VHB, nilai ALT serum, dan
+        gambaran histologi hati. Sedangkan pada pasien
+        dengan HBeAg negatif, terapi mempertimbangkan
+        kadar DNA VHB dan peningkatan ALT yang menetap.
+        </p>
+
+        <p>
+        Pada penderita sirosis hati terkompensasi, terapi
+        dipertimbangkan berdasarkan kadar DNA VHB.
+        Sedangkan pada sirosis dekompensata, terapi perlu
+        segera dilakukan sesuai evaluasi dokter.
+        </p>
+
+        <p>
+        Pada penderita yang tidak termasuk indikasi terapi,
+        pemantauan perlu dilakukan secara berkala.
+        </p>
+
+        <h3>Jenis obat hepatitis B</h3>
+
+        <ol>
+            <li>
+                Golongan interferon, seperti interferon
+                konvensional dan pegylated interferon.
+            </li>
+
+            <li>
+                Golongan analog nukleos(t)ida, seperti
+                lamivudin, adefovir, entecavir,
+                telbivudin, dan tenofovir.
+            </li>
+        </ol>
+
+        <p>
+        Pemilihan obat harus mempertimbangkan efektivitas,
+        keamanan, resistensi, kondisi pasien, serta
+        pertimbangan ekonomi. Penentuan terapi dilakukan
+        oleh tenaga medis berdasarkan evaluasi klinis.
+        </p>
+
+        <h2>Daftar Pustaka</h2>
+
+        <ol>
+            <li>
+                Lok A, 2011. Hepatitis B. In: Sherlock’s Disease
+                of the Liver and Biliary System, 12th ed.
+                Wiley Blackwell, pp. 602–603.
+            </li>
+
+            <li>
+                Perhimpunan Peneliti Hati Indonesia (PPHI),
+                2012. Konsensus Nasional Penatalaksanaan
+                Hepatitis B di Indonesia.
+            </li>
+
+            <li>
+                Akbar N, 2007. Hepatitis B. Dalam:
+                Buku Ajar Ilmu Penyakit Hati.
+            </li>
+
+            <li>
+                European Association for the Study of the Liver,
+                2012. EASL Clinical Practical Guidelines:
+                Management of Chronic Hepatitis B Virus Infection.
+                Journal of Hepatology 57: 167–185.
+            </li>
+
+            <li>
+                Muljiono DH, 2007. Biomolekuler Virus Hepatitis B.
+                Dalam: Buku Ajar Ilmu Penyakit Hati.
+            </li>
+
+            <li>
+                Liaw YF, Kao JH, Piratisvuth T, et al, 2012.
+                Asian-Pacific Consensus Statement on the
+                Management of Chronic Hepatitis B:
+                A 2012 Update.
+            </li>
+        </ol>
+        `
+
+    },
+
+    {
+        judul: "Distribusi Genotipe dan Subtipe Virus Hepatitis B pada Penderita Hepatitis B Kronik di Pekanbaru (Arfianti et al.)",
+        gambar: "images/genotipe-hepatitis-b.jpg",
+        penulis: "Arfianti et al.",
+        ringkasan: "Artikel ilmiah mengenai distribusi genotipe dan subtipe virus hepatitis B pada penderita hepatitis B kronik di Pekanbaru.",
+        isi: `
+        <p>
+        Artikel ini membahas distribusi genotipe dan subtipe
+        virus hepatitis B pada penderita hepatitis B kronik
+        di Pekanbaru.
+        </p>
+        <p>
+        Isi lengkap artikel dapat ditambahkan pada bagian ini
+        setelah naskah atau sumber jurnal tersedia.
+        </p>
+        `
+    },
+
+    {
+        judul: "Analisis Kadar Albumin Serum Dengan Rasio De Ritis Pada Penderita Hepatitis B (AT Lopa dkk.)",
+        gambar: "images/albumin-hepatitis-b.jpg",
+        penulis: "AT Lopa dkk.",
+        ringkasan: "Artikel yang membahas analisis kadar albumin serum dan rasio De Ritis pada penderita hepatitis B.",
+        isi: `
+        <p>
+        Artikel ini membahas analisis kadar albumin serum
+        dengan rasio De Ritis pada penderita hepatitis B.
+        </p>
+        <p>
+        Isi lengkap artikel dapat ditambahkan pada bagian ini
+        setelah naskah atau sumber jurnal tersedia.
+        </p>
+        `
+    },
+
+    {
+        judul: "Artikel Umum: Hepatitis B (PPHI Online)",
+        gambar: "images/hepatitis-b-pphi.jpg",
+        penulis: "Perhimpunan Peneliti Hati Indonesia (PPHI)",
+        ringkasan: "Artikel umum mengenai hepatitis B yang membahas informasi dasar penyakit, penularan, serta pentingnya pencegahan dan deteksi dini.",
+        isi: `
+        <p>
+        Artikel umum mengenai hepatitis B dari
+        Perhimpunan Peneliti Hati Indonesia (PPHI).
+        </p>
+        <p>
+        Isi lengkap artikel dapat ditambahkan pada bagian ini
+        setelah sumber artikel tersedia.
+        </p>
+        `
+    }
+
+];
+
+
+// MEMBUAT DAFTAR ARTIKEL
+function tampilkanArtikel() {
+
+    const container = document.getElementById("artikelContainer");
+
+    container.innerHTML = "";
+
+    artikelHepatitis.forEach((artikel, index) => {
+
+        container.innerHTML += `
+            <article class="hepatitis-item">
+
+                <h2 class="hepatitis-title">
+                    <a href="#" onclick="bukaArtikel(${index}); return false;">
+                        ${artikel.judul}
+                    </a>
+                </h2>
+
+                <div class="hepatitis-content">
+
+                    <a href="#" class="hepatitis-image"
+                       onclick="bukaArtikel(${index}); return false;">
+
+                        <img src="${artikel.gambar}"
+                             alt="${artikel.judul}">
+
+                    </a>
+
+                    <div class="hepatitis-description">
+
+                        <p>${artikel.ringkasan}</p>
+
+                        <a class="baca-artikel"
+                           href="#"
+                           onclick="bukaArtikel(${index}); return false;">
+                           Baca selengkapnya →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+        `;
+
+    });
+
+}
+
+
+// MEMBUKA DETAIL ARTIKEL
+function bukaArtikel(index) {
+
+    const artikel = artikelHepatitis[index];
+
+    document.getElementById("daftarArtikel").style.display = "none";
+
+    document.getElementById("detailArtikel").style.display = "block";
+
+    document.getElementById("detailJudul").textContent = artikel.judul;
+
+    document.getElementById("breadcrumbJudul").textContent = artikel.judul;
+
+    document.getElementById("detailPenulis").textContent = artikel.penulis;
+
+    document.getElementById("detailGambar").src = artikel.gambar;
+
+    document.getElementById("detailGambar").alt = artikel.judul;
+
+    document.getElementById("detailIsi").innerHTML = artikel.isi;
+
+    document.getElementById("artikelSebelumnya").style.display =
+        index === 0 ? "none" : "inline-block";
+
+    document.getElementById("artikelBerikutnya").style.display =
+        index === artikelHepatitis.length - 1 ? "none" : "inline-block";
+
+    document.getElementById("artikelSebelumnya").dataset.index = index - 1;
+
+    document.getElementById("artikelBerikutnya").dataset.index = index + 1;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// NAVIGASI ARTIKEL
+function navigasiArtikel(arah) {
+
+    const link = arah === -1
+        ? document.getElementById("artikelSebelumnya")
+        : document.getElementById("artikelBerikutnya");
+
+    const index = parseInt(link.dataset.index);
+
+    bukaArtikel(index);
+
+}
+
+
+// KEMBALI KE DAFTAR
+function kembaliArtikel() {
+
+    document.getElementById("detailArtikel").style.display = "none";
+
+    document.getElementById("daftarArtikel").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// JALANKAN SAAT HALAMAN DIBUKA
+tampilkanArtikel();
+
+</script>
+
+
+        </div>
+
+        <!-- KOLOM KANAN / SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- KALENDER -->
+            <section class="widget calendar-widget">
+
+                <h3>Kalender</h3>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                </div>
+
+            </section>
+
+            <!-- STATISTIK PENGUNJUNG -->
+            <section class="widget visitor-widget">
+
+                <h3>Pengunjung</h3>
+
+                <div class="visitor-row">
+                    <span>Pengunjung hari ini</span>
+                    <strong>309</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung kemarin</span>
+                    <strong>213</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung bulan ini</span>
+                    <strong>5,419</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Total Pengunjung</span>
+                    <strong>60,418</strong>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER COMPONENT -->
+<div data-include="components/footer.html"></div>
+
+<!-- COMPONENT LOADER -->
+<script src="js/include.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

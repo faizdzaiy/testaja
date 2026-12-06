@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Hep B Storytelling Page - Budi Lukmanto Foundation</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    
+<!-- NAVBAR COMPONENT -->
+<div data-include="components/navbar.html"></div>  
+
+<!-- HERO / BANNER -->
+    <section class="hero">
+       <div class="hero-content">
+
+    <img
+        src="images/hero-slogan.png"
+        class="hero-slogan-img"
+        alt="Bersama, Membangun Harapan"
+    >
+
+    <img
+        src="images/hero-title.png"
+        class="hero-title-img"
+        alt="Budi Lukmanto Foundation"
+    >
+
+    <p class="description">
+        Bersama membangun kepedulian dan memberikan
+        manfaat nyata bagi sesama, khususnya dalam bidang
+        sosial, dan kemanusiaan.
+    </p>
+
+    <a href="tentang_yayasan.html" class="button">
+        Tentang Kami →
+    </a>
+
+</div>
+
+<img
+    src="images/hero-side-note.png"
+    class="hero-side-note"
+    alt="Kecilnya langkah kita, besar bagi mereka"
+>
+    </section>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="main-layout">
+
+        <!-- KOLOM KIRI -->
+        <div class="main-left">
+            
+<!-- KONTEN KEGIATAN YAYASAN -->
+<div class="kegiatan-wrapper">
+
+    <!-- HALAMAN DAFTAR KEGIATAN -->
+    <section id="daftarKegiatan">
+
+        <h1 class="judul-utama">Kegiatan Yayasan</h1>
+        <p class="subjudul">Kegiatan berbagi</p>
+
+        <!-- KEGIATAN 16 MARET 2024 -->
+        <article class="kegiatan-item">
+
+            <h2 class="judul-kegiatan">
+                <a href="#" onclick="bukaDetail(0); return false;">
+                    16 Maret 2024
+                </a>
+            </h2>
+
+            <div class="kegiatan-content">
+
+                <a href="#" onclick="bukaDetail(0); return false;" class="kegiatan-gambar">
+                    <img src="images/16-maret-2024.jpg"
+                         alt="Kegiatan imunisasi 16 Maret 2024">
+                </a>
+
+                <div class="kegiatan-deskripsi">
+                    <a href="#" onclick="bukaDetail(0); return false;">
+                        16 Maret 2024
+                    </a>
+                    Hari ini 29 anak mendapatkan imunisasi ke 3.
+                    Semua berjalan sangat lancar. Terima kasih kepada
+                    dokter relawan, dan pengurus panti asuhan.
+                    Semoga ................................ 14:30
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- KEGIATAN 11 MARET 2024 -->
+        <article class="kegiatan-item">
+
+            <h2 class="judul-kegiatan">
+                <a href="#" onclick="bukaDetail(1); return false;">
+                    11 Maret 2024
+                </a>
+            </h2>
+
+            <div class="kegiatan-content">
+
+                <a href="#" onclick="bukaDetail(1); return false;" class="kegiatan-gambar">
+                    <img src="images/11-maret-2024.jpg"
+                         alt="Kegiatan imunisasi 11 Maret 2024">
+                </a>
+
+                <div class="kegiatan-deskripsi">
+                    <a href="#" onclick="bukaDetail(1); return false;">
+                        11 Maret 2024
+                    </a>
+                    Kegiatan kedua hari ini. Mereka sudah terlindungi
+                    dari kemungkinan infeksi virus Hepatitis B.
+                    Terima kasih kepada pihak pengurus Tangan
+                    Pengharapan, juga kepada dokter relawan.
+                    Selalu pertanyaan ada di pikiran kami. Masih
+                    kah ada kekuatan buat kami untuk melayani
+                    mereka yang membutuhkan di kemudian hari.
+                    Supaya mereka terlindungi dari kemungkinan
+                    infeksi virus hepatitis [...]
+                </div>
+
+            </div>
+
+        </article>
+        
+    </section>
+
+
+    <!-- HALAMAN DETAIL KEGIATAN -->
+    <section id="detailKegiatan" style="display: none;">
+
+        <div class="breadcrumb">
+            <a href="#" onclick="kembaliKeDaftar(); return false;">
+                Home
+            </a>
+            /
+            <a href="#" onclick="kembaliKeDaftar(); return false;">
+                Kegiatan Yayasan
+            </a>
+            /
+            <span id="detailTanggalBreadcrumb"></span>
+        </div>
+
+        <h1 class="judul-detail" id="detailJudul"></h1>
+
+        <img id="detailFoto" class="detail-foto" src="" alt="Foto kegiatan">
+
+        <p class="detail-tanggal" id="detailTanggal"></p>
+
+        <div class="detail-isi" id="detailIsi"></div>
+
+        <div class="posted-in">
+            Posted in
+            <a href="#" onclick="kembaliKeDaftar(); return false;">
+                Kegiatan Yayasan
+            </a>
+        </div>
+
+        <div class="navigasi-artikel">
+            <a href="#" onclick="kembaliKeDaftar(); return false;">
+                ← Kegiatan Yayasan
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// DATA KEGIATAN YAYASAN
+const dataKegiatan = [
+
+    {
+        tanggal: "16 Maret 2024",
+
+        gambar: "images/16-maret-2024.jpg",
+
+        ringkasan: "Hari ini 29 anak mendapatkan imunisasi ke 3. Semua berjalan sangat lancar. Terima kasih kepada dokter relawan, dan pengurus panti asuhan.",
+
+        isi: `
+            <p>
+                Hari ini 29 anak mendapatkan imunisasi ke 3.
+                Semua berjalan sangat lancar.
+            </p>
+
+            <p>
+                Terima kasih kepada dokter relawan, dan pengurus
+                panti asuhan.
+            </p>
+
+            <p>
+                Semoga ................................ 14:30
+            </p>
+        `
+    },
+
+    {
+        tanggal: "11 Maret 2024",
+
+        gambar: "images/11-maret-2024.jpg",
+
+        ringkasan: "Kegiatan kedua hari ini. Mereka sudah terlindungi dari kemungkinan infeksi virus Hepatitis B. Terima kasih kepada pihak pengurus Tangan Pengharapan, juga kepada dokter relawan.",
+
+        isi: `
+            <p>
+                Kegiatan kedua hari ini. Mereka sudah terlindungi
+                dari kemungkinan infeksi virus Hepatitis B.
+            </p>
+
+            <p>
+                Terima kasih kepada pihak pengurus Tangan
+                Pengharapan, juga kepada dokter relawan.
+            </p>
+
+            <p>
+                Selalu pertanyaan ada di pikiran kami.
+                Masih kah ada kekuatan buat kami untuk melayani
+                mereka yang membutuhkan di kemudian hari.
+            </p>
+
+            <p>
+                Supaya mereka terlindungi dari kemungkinan
+                infeksi virus hepatitis.
+            </p>
+        `
+    }
+
+];
+
+
+// MEMBUKA DETAIL KEGIATAN
+function bukaDetail(index) {
+
+    const kegiatan = dataKegiatan[index];
+
+    document.getElementById("daftarKegiatan").style.display = "none";
+
+    document.getElementById("detailKegiatan").style.display = "block";
+
+    document.getElementById("detailJudul").textContent = kegiatan.tanggal;
+
+    document.getElementById("detailTanggalBreadcrumb").textContent = kegiatan.tanggal;
+
+    document.getElementById("detailTanggal").textContent = kegiatan.tanggal;
+
+    document.getElementById("detailFoto").src = kegiatan.gambar;
+
+    document.getElementById("detailFoto").alt = kegiatan.tanggal;
+
+    document.getElementById("detailIsi").innerHTML = kegiatan.isi;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+// KEMBALI KE DAFTAR KEGIATAN
+function kembaliKeDaftar() {
+
+    document.getElementById("detailKegiatan").style.display = "none";
+
+    document.getElementById("daftarKegiatan").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+        </div>
+
+        <!-- KOLOM KANAN / SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- KALENDER -->
+            <section class="widget calendar-widget">
+
+                <h3>Kalender</h3>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                </div>
+
+            </section>
+
+            <!-- STATISTIK PENGUNJUNG -->
+            <section class="widget visitor-widget">
+
+                <h3>Pengunjung</h3>
+
+                <div class="visitor-row">
+                    <span>Pengunjung hari ini</span>
+                    <strong>309</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung kemarin</span>
+                    <strong>213</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Pengunjung bulan ini</span>
+                    <strong>5,419</strong>
+                </div>
+
+                <div class="visitor-row">
+                    <span>Total Pengunjung</span>
+                    <strong>60,418</strong>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER COMPONENT -->
+<div data-include="components/footer.html"></div>
+
+<!-- COMPONENT LOADER -->
+<script src="js/include.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
